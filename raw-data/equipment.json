@@ -1,0 +1,251 @@
+{
+  "slots": [
+    0,
+    1,
+    2
+  ],
+  "items": [
+    {
+      "id": 0,
+      "name": "강철 검날",
+      "icon": "sword",
+      "text": "공격력 +4",
+      "atk": 4,
+      "guard": 0,
+      "leech": 0,
+      "color": "#f9c88c"
+    },
+    {
+      "id": 1,
+      "name": "검은 철판",
+      "icon": "shield",
+      "text": "받는 피해 -3",
+      "atk": 0,
+      "guard": 3,
+      "leech": 0,
+      "color": "#b7caff"
+    },
+    {
+      "id": 2,
+      "name": "생명의 파편",
+      "icon": "heart",
+      "text": "기본 공격 시 체력 2 회복",
+      "atk": 0,
+      "guard": 0,
+      "leech": 2,
+      "color": "#8de7bb"
+    },
+    {
+      "id": 3,
+      "name": "새벽 가르개",
+      "icon": "battle",
+      "text": "공격력 +11",
+      "atk": 11,
+      "guard": 0,
+      "leech": 0,
+      "color": "#ffb469"
+    },
+    {
+      "id": 4,
+      "name": "파수꾼의 검",
+      "icon": "sword",
+      "text": "공격력 +6 · 받는 피해 -4",
+      "atk": 6,
+      "guard": 4,
+      "leech": 0,
+      "color": "#ffd780"
+    },
+    {
+      "id": 5,
+      "name": "진홍 가시",
+      "icon": "daggers",
+      "text": "공격력 +6 · 기본 공격 시 체력 3 회복",
+      "atk": 6,
+      "guard": 0,
+      "leech": 3,
+      "color": "#fd978d"
+    },
+    {
+      "id": 6,
+      "name": "성채의 판금",
+      "icon": "shield",
+      "text": "받는 피해 -8",
+      "atk": 0,
+      "guard": 8,
+      "leech": 0,
+      "color": "#9ed1ff"
+    },
+    {
+      "id": 7,
+      "name": "순례자의 성배",
+      "icon": "chalice",
+      "text": "받는 피해 -4 · 기본 공격 시 체력 3 회복",
+      "atk": 0,
+      "guard": 4,
+      "leech": 3,
+      "color": "#89d9de"
+    },
+    {
+      "id": 8,
+      "name": "영혼의 심장",
+      "icon": "heart",
+      "text": "기본 공격 시 체력 6 회복",
+      "atk": 0,
+      "guard": 0,
+      "leech": 6,
+      "color": "#83edb3"
+    }
+  ],
+  "emblems": [
+    {
+      "id": 9,
+      "trait": 0,
+      "name": "인간 문장",
+      "icon": "crown",
+      "color": "#ffcf78",
+      "text": "착용자에게 인간 시너지 추가",
+      "atk": 0,
+      "guard": 0,
+      "leech": 0
+    },
+    {
+      "id": 10,
+      "trait": 1,
+      "name": "엘프 문장",
+      "icon": "leaf",
+      "color": "#6ceaa7",
+      "text": "착용자에게 엘프 시너지 추가",
+      "atk": 0,
+      "guard": 0,
+      "leech": 0
+    },
+    {
+      "id": 11,
+      "trait": 2,
+      "name": "검사 문장",
+      "icon": "sword",
+      "color": "#ff9076",
+      "text": "착용자에게 검사 시너지 추가",
+      "atk": 0,
+      "guard": 0,
+      "leech": 0
+    },
+    {
+      "id": 12,
+      "trait": 3,
+      "name": "비술사 문장",
+      "icon": "star",
+      "color": "#c6a4ff",
+      "text": "착용자에게 비술사 시너지 추가",
+      "atk": 0,
+      "guard": 0,
+      "leech": 0
+    },
+    {
+      "id": 13,
+      "trait": 4,
+      "name": "야수 문장",
+      "icon": "paw",
+      "color": "#ffb177",
+      "text": "착용자에게 야수 시너지 추가",
+      "atk": 0,
+      "guard": 0,
+      "leech": 0
+    },
+    {
+      "id": 14,
+      "trait": 5,
+      "name": "명사수 문장",
+      "icon": "bow",
+      "color": "#ffe991",
+      "text": "착용자에게 명사수 시너지 추가",
+      "atk": 0,
+      "guard": 0,
+      "leech": 0
+    },
+    {
+      "id": 15,
+      "trait": 6,
+      "name": "서리 문장",
+      "icon": "snow",
+      "color": "#87dfff",
+      "text": "착용자에게 서리 시너지 추가",
+      "atk": 0,
+      "guard": 0,
+      "leech": 0
+    },
+    {
+      "id": 16,
+      "trait": 7,
+      "name": "기계 문장",
+      "icon": "gear",
+      "color": "#73d9e6",
+      "text": "착용자에게 기계 시너지 추가",
+      "atk": 0,
+      "guard": 0,
+      "leech": 0
+    }
+  ],
+  "emblemLimit": 3,
+  "recipes": [
+    {
+      "ingredients": [
+        0,
+        0
+      ],
+      "result": 3
+    },
+    {
+      "ingredients": [
+        0,
+        1
+      ],
+      "result": 4
+    },
+    {
+      "ingredients": [
+        0,
+        2
+      ],
+      "result": 5
+    },
+    {
+      "ingredients": [
+        1,
+        1
+      ],
+      "result": 6
+    },
+    {
+      "ingredients": [
+        1,
+        2
+      ],
+      "result": 7
+    },
+    {
+      "ingredients": [
+        2,
+        2
+      ],
+      "result": 8
+    }
+  ],
+  "gearByTier": [
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      3,
+      6,
+      8
+    ],
+    [
+      4,
+      5,
+      7
+    ]
+  ]
+}

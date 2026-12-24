@@ -18,6 +18,15 @@
 
 같은 버전에서 시드, 선택, 리롤 횟수와 배치를 동일하게 유지하면 전투 결과도 재현됩니다.
 
+## 원본 자료
+
+**[v1.0.0 원본 전체 ZIP](https://github.com/MorganLee0108/ashen-expedition/releases/download/v1.0.0/Ashen-Expedition-v1.0.0-raw.zip)**
+
+- [게임 소스](work/game)와 [원본 이미지 17장](work/game/assets)
+- [영웅, 적, 시너지, 아이템, 확률, 스프라이트 배치 데이터](raw-data)
+- [초기 전투 설계안과 문서 생성 원본](docs/design)
+- [개발 중 사용한 테스트 스크립트](work/qa)
+
 ## 소스에서 실행 파일 만들기
 
 Node.js 22 이상을 설치한 뒤 저장소 루트에서 다음 명령을 실행하세요. 외부 패키지 설치 없이 `outputs/잿빛_원정대.html`이 생성됩니다.

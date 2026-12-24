@@ -1,0 +1,121 @@
+[
+  {
+    "file": "work/game/assets/brazier.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 1474305,
+    "sha256": "35aa13047be4570821e510b55a00cc4165482055f95ef3137e7d7aacc7039137"
+  },
+  {
+    "file": "work/game/assets/company.png",
+    "width": 1448,
+    "height": 1086,
+    "bytes": 2474514,
+    "sha256": "7922379d7448e0855041b92afb810028fca193390b79df6b0577cfb4793062bb"
+  },
+  {
+    "file": "work/game/assets/court.png",
+    "width": 2172,
+    "height": 724,
+    "bytes": 2354131,
+    "sha256": "bcc9a2c462ade766fc0525784b84eec8cbc19e61868934b798239ce05c22751b"
+  },
+  {
+    "file": "work/game/assets/elites.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 1942847,
+    "sha256": "a731de9fb519008fa3e9758e16a8ea996a6c89188ff6c7fff2da5c07e7b9b648"
+  },
+  {
+    "file": "work/game/assets/enemy.png",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2534772,
+    "sha256": "76bafc04b443225b66127d47f5d6c833e1695129f1dee62897c092366fdadd52"
+  },
+  {
+    "file": "work/game/assets/hosts.png",
+    "width": 1611,
+    "height": 976,
+    "bytes": 2730400,
+    "sha256": "8d7c4a9364b7617e48ece5cb6b32de4e85afe82b715ff56cad6b915377e249ad"
+  },
+  {
+    "file": "work/game/assets/idle.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 1930671,
+    "sha256": "674862884306a84c9d0529a0ed24dcb5b41a924344bcdb4af6401241c26b1dc4"
+  },
+  {
+    "file": "work/game/assets/menu.png",
+    "width": 1672,
+    "height": 941,
+    "bytes": 2169623,
+    "sha256": "d8548393a4acb9090a02785480df7aa561e98f886f28f4b7c3bc53a7bab8b8ae"
+  },
+  {
+    "file": "work/game/assets/night.png",
+    "width": 2172,
+    "height": 724,
+    "bytes": 2012948,
+    "sha256": "a8b690c2440f5a70d4e97dd5f0c550126f16afc1b14c59f7ceacdd7552ea3df6"
+  },
+  {
+    "file": "work/game/assets/realms.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 2880337,
+    "sha256": "6eb49ffa944824a7fc92f3981425876667729555174297f7ee1eff3b7a9cc1bb"
+  },
+  {
+    "file": "work/game/assets/recruits.png",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2373370,
+    "sha256": "2e20d8e4a937ed6e2155fadda21ef9431befb561bd44ad077b3824fb73b6e2d4"
+  },
+  {
+    "file": "work/game/assets/regent.png",
+    "width": 1774,
+    "height": 887,
+    "bytes": 1827066,
+    "sha256": "bb4496a46e20b2cd02cc2830ba626848410c5bba2d35c32a128ef952df7eafea"
+  },
+  {
+    "file": "work/game/assets/ruin.png",
+    "width": 2172,
+    "height": 724,
+    "bytes": 2464467,
+    "sha256": "985e372c9f46b31dba407ef0c705751e4c6bad2b8f27ed6e10b5d028ad6db233"
+  },
+  {
+    "file": "work/game/assets/sovereigns.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 2229415,
+    "sha256": "6a6f2014fbaa5d391c3273032a87e7cd8e0a7d3b3f85bea158761e5c81d07741"
+  },
+  {
+    "file": "work/game/assets/strike.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 2093557,
+    "sha256": "3b3ec108fde5d90083d93352e6ea187e8a89e6dc41fb676105f52677870e46fd"
+  },
+  {
+    "file": "work/game/assets/techniques.png",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2333797,
+    "sha256": "6533501d02d81008826c597bcdd3794873f3c716a3f631d85df2e914dec28545"
+  },
+  {
+    "file": "work/game/assets/valley.png",
+    "width": 2172,
+    "height": 724,
+    "bytes": 3227762,
+    "sha256": "1986e4ce38dd555e6b973ae77556cbc8aace2f7e4961bd643801ca3a30b7cdfd"
+  }
+]

@@ -1,0 +1,22 @@
+const {assets,dom}=require('./dom.cjs'),assert=require('node:assert/strict');
+(async()=>{
+ const data=await assets();
+ let page=dom(data);
+ const run=()=>page.state().journey,hit=s=>page.click(s);
+ hit('#newGame');page.sel('#seedInput').value='251628';page.sel('#seedInput').oninput();
+ hit('[data-leader="0"]');hit('#depart');
+ for(let i=0;i<2;i++)hit('[data-action="supplyItem"][data-val="1"]');
+ hit('#room19');assert.equal(run().phase,'map');assert.deepEqual(run().path,[0]);
+ hit('#room2');hit('#hero0');hit('#slot0');
+ assert.equal(run().layout[0],0);hit('#battle');
+ assert.equal(page.state().run.win,false);page.runner.finish();
+ assert.equal(run().phase,'loss');assert.equal(page.state().overlayName,'ending');
+ assert.equal(run().fallen,1);assert(!run().party[0]);
+ const previous=page.save(),book=page.state().book;page.window.close();
+ page=dom(data,previous);assert.equal(run().phase,'loss');
+ hit('[data-action="same"]');assert.equal(page.state().seed,251628);
+ assert.equal(run(),null);assert.deepEqual(page.state().book,book);
+ hit('#depart');assert.equal(run().free,2);assert.equal(run().fallen,0);
+ assert.deepEqual(run().bag,[]);assert.deepEqual(run().path,[0]);assert.equal(run().party[0].hp,240);
+ page.window.close();console.log('PASS locked path, defeat, restore, restart and reset');
+})().catch(e=>{console.error(e.stack.slice(0,300));process.exitCode=1});

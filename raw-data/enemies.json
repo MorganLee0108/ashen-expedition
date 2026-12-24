@@ -1,0 +1,571 @@
+[
+  {
+    "id": 6,
+    "name": "사슬지기",
+    "role": "",
+    "hp": 185,
+    "atk": 14,
+    "delay": 17,
+    "range": 1,
+    "tags": [],
+    "pos": [
+      0,
+      1,
+      2
+    ],
+    "skill": "갈고리",
+    "desc": "",
+    "icon": null,
+    "color": "#ff945b",
+    "foe": true,
+    "frontOnly": false,
+    "passive": ""
+  },
+  {
+    "id": 7,
+    "name": "방패망자",
+    "role": "",
+    "hp": 175,
+    "atk": 17,
+    "delay": 16,
+    "range": 1,
+    "tags": [],
+    "pos": [
+      0,
+      1,
+      2
+    ],
+    "skill": "방패 밀기",
+    "desc": "",
+    "icon": null,
+    "color": "#f58c57",
+    "foe": true,
+    "frontOnly": false,
+    "passive": ""
+  },
+  {
+    "id": 8,
+    "name": "뼈궁수",
+    "role": "",
+    "hp": 90,
+    "atk": 13,
+    "delay": 15,
+    "range": 4,
+    "tags": [],
+    "pos": [
+      0,
+      1,
+      2
+    ],
+    "skill": "뼈 화살",
+    "desc": "",
+    "icon": null,
+    "color": "#ff8768",
+    "foe": true,
+    "frontOnly": false,
+    "passive": ""
+  },
+  {
+    "id": 9,
+    "name": "잿불 군주",
+    "role": "",
+    "hp": 560,
+    "atk": 24,
+    "delay": 16,
+    "range": 4,
+    "tags": [],
+    "pos": [
+      0,
+      1,
+      2
+    ],
+    "skill": "파멸의 종",
+    "desc": "",
+    "foe": true,
+    "color": "#ffa441"
+  },
+  {
+    "id": 10,
+    "name": "사슬지기",
+    "role": "",
+    "hp": 185,
+    "atk": 14,
+    "delay": 17,
+    "range": 1,
+    "tags": [],
+    "pos": [
+      0,
+      1,
+      2
+    ],
+    "skill": "갈고리",
+    "desc": "",
+    "icon": null,
+    "color": "#ff945b",
+    "foe": true,
+    "frontOnly": false,
+    "passive": ""
+  },
+  {
+    "id": 11,
+    "name": "방패망자",
+    "role": "",
+    "hp": 175,
+    "atk": 17,
+    "delay": 16,
+    "range": 1,
+    "tags": [],
+    "pos": [
+      0,
+      1,
+      2
+    ],
+    "skill": "방패 밀기",
+    "desc": "",
+    "icon": null,
+    "color": "#f58c57",
+    "foe": true,
+    "frontOnly": false,
+    "passive": ""
+  },
+  {
+    "id": 12,
+    "name": "뼈궁수",
+    "role": "",
+    "hp": 90,
+    "atk": 13,
+    "delay": 15,
+    "range": 4,
+    "tags": [],
+    "pos": [
+      0,
+      1,
+      2
+    ],
+    "skill": "뼈 화살",
+    "desc": "",
+    "icon": null,
+    "color": "#ff8768",
+    "foe": true,
+    "frontOnly": false,
+    "passive": ""
+  },
+  {
+    "id": 13,
+    "name": "도끼 집행관",
+    "role": "",
+    "hp": 305,
+    "atk": 23,
+    "delay": 18,
+    "range": 2,
+    "tags": [],
+    "pos": [
+      0,
+      1,
+      2
+    ],
+    "skill": "단두의 일격",
+    "desc": "",
+    "foe": true,
+    "color": "#ff9c54"
+  },
+  {
+    "id": 14,
+    "name": "장송 사제",
+    "role": "",
+    "hp": 254,
+    "atk": 17,
+    "delay": 16,
+    "range": 4,
+    "tags": [],
+    "pos": [
+      0,
+      1,
+      2
+    ],
+    "skill": "장송곡",
+    "desc": "",
+    "foe": true,
+    "color": "#5ae7d9"
+  },
+  {
+    "id": 15,
+    "name": "심장 화로",
+    "role": "",
+    "hp": 185,
+    "atk": 0,
+    "delay": 0,
+    "range": 0,
+    "tags": [],
+    "pos": [
+      0,
+      1,
+      2
+    ],
+    "skill": "화로 폭발",
+    "desc": "",
+    "foe": true,
+    "color": "#ffbf57"
+  },
+  {
+    "id": 16,
+    "name": "침묵의 수녀장",
+    "role": "",
+    "hp": 880,
+    "atk": 26,
+    "delay": 16,
+    "range": 4,
+    "tags": [],
+    "pos": [
+      0,
+      1,
+      2
+    ],
+    "skill": "고독의 종",
+    "desc": "",
+    "foe": true,
+    "color": "#73e7ff"
+  },
+  {
+    "id": 17,
+    "name": "가시 공작",
+    "role": "",
+    "hp": 4040,
+    "atk": 60,
+    "delay": 15,
+    "range": 4,
+    "tags": [],
+    "pos": [
+      0,
+      1,
+      2
+    ],
+    "skill": "가시 감옥",
+    "desc": "",
+    "foe": true,
+    "color": "#bded71"
+  },
+  {
+    "id": 18,
+    "name": "흑철 황제",
+    "role": "",
+    "hp": 4680,
+    "atk": 71,
+    "delay": 16,
+    "range": 4,
+    "tags": [],
+    "pos": [
+      0,
+      1,
+      2
+    ],
+    "skill": "제국의 참수령",
+    "desc": "",
+    "foe": true,
+    "color": "#ff9254"
+  },
+  {
+    "id": 19,
+    "name": "일식의 주인",
+    "role": "",
+    "hp": 5100,
+    "atk": 56,
+    "delay": 15,
+    "range": 4,
+    "tags": [],
+    "pos": [
+      0,
+      1,
+      2
+    ],
+    "skill": "일식의 낙인",
+    "desc": "",
+    "foe": true,
+    "color": "#dfabff"
+  },
+  {
+    "id": 20,
+    "name": "성소 파수병",
+    "hp": 186,
+    "atk": 15,
+    "delay": 17,
+    "range": 1,
+    "skill": "수호의 인장",
+    "desc": "전투 시작 시 최대 체력이 가장 낮은 동료에게 보호막 40을 부여합니다.",
+    "color": "#8ec9ff",
+    "foe": true,
+    "tags": [],
+    "pos": [
+      0,
+      1,
+      2
+    ],
+    "role": "일반"
+  },
+  {
+    "id": 21,
+    "name": "속죄 수도사",
+    "hp": 139,
+    "atk": 18,
+    "delay": 15,
+    "range": 2,
+    "skill": "속죄의 쇠사슬",
+    "desc": "기본 공격 2회마다 대상을 1초 동안 기절시킵니다.",
+    "color": "#aca9f5",
+    "foe": true,
+    "tags": [],
+    "pos": [
+      0,
+      1,
+      2
+    ],
+    "role": "일반"
+  },
+  {
+    "id": 22,
+    "name": "등불 시종",
+    "hp": 104,
+    "atk": 11,
+    "delay": 17,
+    "range": 4,
+    "skill": "혼불 봉헌",
+    "desc": "3초마다 남은 체력 비율이 가장 낮은 적군 한 명을 35 회복합니다.",
+    "color": "#60fbe5",
+    "foe": true,
+    "tags": [],
+    "pos": [
+      0,
+      1,
+      2
+    ],
+    "role": "일반"
+  },
+  {
+    "id": 23,
+    "name": "금서지기",
+    "hp": 386,
+    "atk": 19,
+    "delay": 16,
+    "range": 4,
+    "skill": "침묵의 서",
+    "desc": "중열을 공격해 1.5초간 기절시킵니다. 중열이 비면 금서지기에게 반사됩니다.",
+    "color": "#66edff",
+    "foe": true,
+    "tags": [],
+    "pos": [
+      0,
+      1,
+      2
+    ],
+    "role": "정예"
+  },
+  {
+    "id": 24,
+    "name": "쌍종 기사",
+    "hp": 435,
+    "atk": 22,
+    "delay": 17,
+    "range": 2,
+    "skill": "공명의 종",
+    "desc": "같은 행에서 앞뒤로 붙은 영웅들을 공격합니다. 사이를 한 칸 띄우면 기절합니다.",
+    "color": "#ffcb7c",
+    "foe": true,
+    "tags": [],
+    "pos": [
+      0,
+      1,
+      2
+    ],
+    "role": "정예"
+  },
+  {
+    "id": 25,
+    "name": "고목 망령",
+    "hp": 197,
+    "atk": 16,
+    "delay": 16,
+    "range": 1,
+    "skill": "나무껍질",
+    "desc": "체력이 절반 이하로 떨어지면 한 번만 보호막 55를 얻습니다.",
+    "color": "#bdde75",
+    "foe": true,
+    "tags": [],
+    "pos": [
+      0,
+      1,
+      2
+    ],
+    "role": "일반"
+  },
+  {
+    "id": 26,
+    "name": "가시 늑대",
+    "hp": 141,
+    "atk": 15,
+    "delay": 12,
+    "range": 2,
+    "skill": "피의 추적",
+    "desc": "2.6초 후부터 4초마다 체력 비율이 가장 낮은 영웅을 덮쳐 24 피해를 줍니다.",
+    "color": "#d1ff7b",
+    "foe": true,
+    "tags": [],
+    "pos": [
+      0,
+      1,
+      2
+    ],
+    "role": "일반"
+  },
+  {
+    "id": 27,
+    "name": "독갓 버섯",
+    "hp": 120,
+    "atk": 10,
+    "delay": 18,
+    "range": 4,
+    "skill": "포자 구름",
+    "desc": "3초 후부터 5초마다 맞은편 행의 영웅 모두에게 17 피해를 줍니다.",
+    "color": "#b4ed54",
+    "foe": true,
+    "tags": [],
+    "pos": [
+      0,
+      1,
+      2
+    ],
+    "role": "일반"
+  },
+  {
+    "id": 28,
+    "name": "백골 사슴",
+    "hp": 456,
+    "atk": 24,
+    "delay": 16,
+    "range": 3,
+    "skill": "영혼 쇄도",
+    "desc": "맞은편 행으로 돌진합니다. 전열로 막으면 전열만 약한 피해를 받습니다.",
+    "color": "#aeffde",
+    "foe": true,
+    "tags": [],
+    "pos": [
+      0,
+      1,
+      2
+    ],
+    "role": "정예"
+  },
+  {
+    "id": 29,
+    "name": "거미 여왕",
+    "hp": 413,
+    "atk": 21,
+    "delay": 15,
+    "range": 4,
+    "skill": "포획 그물",
+    "desc": "두 행의 맨 뒤 영웅이 같은 열에 있으면 둘을 묶습니다. 어긋나면 반사됩니다.",
+    "color": "#d2fd5d",
+    "foe": true,
+    "tags": [],
+    "pos": [
+      0,
+      1,
+      2
+    ],
+    "role": "정예"
+  },
+  {
+    "id": 30,
+    "name": "철갑 근위병",
+    "hp": 220,
+    "atk": 21,
+    "delay": 16,
+    "range": 1,
+    "skill": "갑옷 분쇄",
+    "desc": "기본 공격 3회마다 대상의 보호막을 깨고 20 피해를 줍니다.",
+    "color": "#ff9574",
+    "foe": true,
+    "tags": [],
+    "pos": [
+      0,
+      1,
+      2
+    ],
+    "role": "일반"
+  },
+  {
+    "id": 31,
+    "name": "화약 사수",
+    "hp": 136,
+    "atk": 17,
+    "delay": 17,
+    "range": 4,
+    "skill": "관통 사격",
+    "desc": "3.2초 후부터 5초마다 같은 열의 영웅을 관통해 각각 27 피해를 줍니다.",
+    "color": "#ffb681",
+    "foe": true,
+    "tags": [],
+    "pos": [
+      0,
+      1,
+      2
+    ],
+    "role": "일반"
+  },
+  {
+    "id": 32,
+    "name": "전쟁 대장장이",
+    "hp": 179,
+    "atk": 19,
+    "delay": 17,
+    "range": 2,
+    "skill": "전장의 담금질",
+    "desc": "2초 후부터 4초마다 살아 있는 적군 전체의 공격력을 5씩 높입니다.",
+    "color": "#ffc358",
+    "foe": true,
+    "tags": [],
+    "pos": [
+      0,
+      1,
+      2
+    ],
+    "role": "일반"
+  },
+  {
+    "id": 33,
+    "name": "홍련 장군",
+    "hp": 515,
+    "atk": 28,
+    "delay": 16,
+    "range": 3,
+    "skill": "군단의 창",
+    "desc": "맞은편 행에 창을 던집니다. 그 행을 비우거나 여러 명이 피해를 나눠 받으세요.",
+    "color": "#ff8364",
+    "foe": true,
+    "tags": [],
+    "pos": [
+      0,
+      1,
+      2
+    ],
+    "role": "정예"
+  },
+  {
+    "id": 34,
+    "name": "용광로 거인",
+    "hp": 548,
+    "atk": 27,
+    "delay": 18,
+    "range": 3,
+    "skill": "과열 방출",
+    "desc": "전열, 중열, 후열을 차례로 공격합니다. 빈 열을 맞히면 거인이 기절합니다.",
+    "color": "#ffab4a",
+    "foe": true,
+    "tags": [],
+    "pos": [
+      0,
+      1,
+      2
+    ],
+    "role": "정예"
+  }
+]

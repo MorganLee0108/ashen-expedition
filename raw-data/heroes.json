@@ -1,0 +1,549 @@
+[
+  {
+    "id": 0,
+    "name": "브란",
+    "role": "탱커",
+    "hp": 240,
+    "atk": 14,
+    "delay": 16,
+    "range": 1,
+    "tags": [
+      0,
+      7
+    ],
+    "pos": [
+      0
+    ],
+    "skill": "방패벽",
+    "desc": "전열에서만 공격합니다. 기본 공격 3회 피격 시 4초간 보호막 38.",
+    "icon": "shield",
+    "color": "#6aacf5",
+    "foe": false,
+    "frontOnly": true,
+    "passive": "강제 이동 면역",
+    "tier": 1
+  },
+  {
+    "id": 1,
+    "name": "레아",
+    "role": "전사",
+    "hp": 175,
+    "atk": 21,
+    "delay": 13,
+    "range": 2,
+    "tags": [
+      0,
+      2
+    ],
+    "pos": [
+      0
+    ],
+    "skill": "횡베기",
+    "desc": "5초마다 각 행에서 가장 앞선 적 1명씩을 베어 32의 피해를 줍니다.",
+    "icon": "sword",
+    "color": "#f28a57",
+    "foe": false,
+    "frontOnly": false,
+    "passive": "",
+    "tier": 1
+  },
+  {
+    "id": 2,
+    "name": "이든",
+    "role": "궁수",
+    "hp": 105,
+    "atk": 17,
+    "delay": 11,
+    "range": 4,
+    "tags": [
+      1,
+      6
+    ],
+    "pos": [
+      2
+    ],
+    "skill": "관통 화살",
+    "desc": "기본 공격 3회마다 대상이 있는 행 전체에 30의 피해를 줍니다.",
+    "icon": "bow",
+    "color": "#79dfa9",
+    "foe": false,
+    "frontOnly": false,
+    "passive": "",
+    "tier": 1
+  },
+  {
+    "id": 3,
+    "name": "루네",
+    "role": "마법사",
+    "hp": 95,
+    "atk": 12,
+    "delay": 18,
+    "range": 4,
+    "tags": [
+      1,
+      3
+    ],
+    "pos": [
+      1
+    ],
+    "skill": "불기둥",
+    "desc": "기본 공격 시 마나 +20, 피격 시 +10. 마나 50으로 적이 가장 많은 열에 피해 42를 줍니다.",
+    "icon": "wand",
+    "color": "#c395ff",
+    "foe": false,
+    "frontOnly": false,
+    "passive": "",
+    "tier": 1
+  },
+  {
+    "id": 4,
+    "name": "미라",
+    "role": "힐러",
+    "hp": 115,
+    "atk": 9,
+    "delay": 17,
+    "range": 3,
+    "tags": [
+      3,
+      0
+    ],
+    "pos": [
+      1,
+      2
+    ],
+    "skill": "봉합",
+    "desc": "5초마다 자신을 포함해 체력 비율이 가장 낮은 아군 1명의 체력을 34 회복합니다.",
+    "icon": "cross",
+    "color": "#ffe7a1",
+    "foe": false,
+    "frontOnly": false,
+    "passive": "",
+    "tier": 1
+  },
+  {
+    "id": 5,
+    "name": "녹스",
+    "role": "암살자",
+    "hp": 125,
+    "atk": 19,
+    "delay": 10,
+    "range": 2,
+    "tags": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "pos": [
+      0,
+      1
+    ],
+    "skill": "처형",
+    "desc": "체력 비율이 가장 낮은 적이 절반 이하가 되면 피해 58을 줍니다. 전투당 1회 발동합니다.",
+    "icon": "daggers",
+    "color": "#df93ff",
+    "foe": false,
+    "frontOnly": false,
+    "passive": "",
+    "tier": 3
+  },
+  {
+    "id": 35,
+    "name": "세라",
+    "role": "힐러",
+    "hp": 124,
+    "atk": 9,
+    "delay": 17,
+    "range": 3,
+    "tags": [
+      0,
+      3,
+      2
+    ],
+    "pos": [
+      1,
+      2
+    ],
+    "skill": "구급 약병",
+    "desc": "5.6초마다 부상자 둘을 각각 24 회복합니다.",
+    "icon": "cross",
+    "color": "#81e8ad",
+    "first": 38,
+    "period": 56,
+    "summary": "아군 두 명 회복",
+    "frontOnly": false,
+    "foe": false,
+    "passive": "",
+    "tier": 2
+  },
+  {
+    "id": 36,
+    "name": "카엘",
+    "role": "검객",
+    "hp": 159,
+    "atk": 21,
+    "delay": 12,
+    "range": 2,
+    "tags": [
+      1,
+      2,
+      4
+    ],
+    "pos": [
+      0,
+      1
+    ],
+    "skill": "잔영 베기",
+    "desc": "4.4초마다 앞의 적을 두 번 베어 각각 22 피해를 줍니다.",
+    "icon": "daggers",
+    "color": "#6ae4dc",
+    "first": 34,
+    "period": 44,
+    "summary": "단일 대상 2연타",
+    "frontOnly": false,
+    "foe": false,
+    "passive": "",
+    "tier": 2
+  },
+  {
+    "id": 37,
+    "name": "오르딘",
+    "role": "성기사",
+    "hp": 220,
+    "atk": 19,
+    "delay": 16,
+    "range": 1,
+    "tags": [
+      0,
+      2,
+      3,
+      7
+    ],
+    "pos": [
+      0
+    ],
+    "skill": "태양의 서약",
+    "desc": "4.7초마다 앞의 적에게 42 피해를 주고 보호막 34를 얻습니다.",
+    "icon": "shield",
+    "color": "#ffce64",
+    "first": 31,
+    "period": 47,
+    "summary": "공격과 자기 보호막",
+    "frontOnly": true,
+    "foe": false,
+    "passive": "강제 이동 면역",
+    "tier": 3
+  },
+  {
+    "id": 38,
+    "name": "그롬",
+    "role": "전사",
+    "hp": 224,
+    "atk": 18,
+    "delay": 15,
+    "range": 1,
+    "tags": [
+      4,
+      6
+    ],
+    "pos": [
+      0
+    ],
+    "skill": "야수의 포효",
+    "desc": "5초마다 한 행에 32 피해를 주고 보호막 22를 얻습니다.",
+    "icon": "paw",
+    "color": "#ffac80",
+    "first": 35,
+    "period": 50,
+    "summary": "한 행 강타 · 보호막",
+    "frontOnly": true,
+    "foe": false,
+    "passive": "강제 이동 면역",
+    "tier": 1
+  },
+  {
+    "id": 39,
+    "name": "테오",
+    "role": "사수",
+    "hp": 112,
+    "atk": 18,
+    "delay": 12,
+    "range": 4,
+    "tags": [
+      4,
+      5,
+      1
+    ],
+    "pos": [
+      2
+    ],
+    "skill": "사냥꾼의 표식",
+    "desc": "4.3초마다 체력 비율이 가장 낮은 적에게 44 피해를 줍니다.",
+    "icon": "bow",
+    "color": "#ffa15a",
+    "first": 36,
+    "period": 43,
+    "summary": "약해진 적 저격",
+    "frontOnly": false,
+    "foe": false,
+    "passive": "",
+    "tier": 2
+  },
+  {
+    "id": 40,
+    "name": "린",
+    "role": "마법사",
+    "hp": 113,
+    "atk": 13,
+    "delay": 16,
+    "range": 4,
+    "tags": [
+      6,
+      7,
+      2
+    ],
+    "pos": [
+      1,
+      2
+    ],
+    "skill": "눈꽃 톱니",
+    "desc": "5.4초마다 맨 앞 적에게 36 피해를 주고 1초간 기절시킵니다.",
+    "icon": "snow",
+    "color": "#83dfff",
+    "first": 37,
+    "period": 54,
+    "summary": "단일 공격 · 기절",
+    "frontOnly": false,
+    "foe": false,
+    "passive": "",
+    "tier": 2
+  },
+  {
+    "id": 41,
+    "name": "볼트",
+    "role": "탱커",
+    "hp": 238,
+    "atk": 14,
+    "delay": 17,
+    "range": 1,
+    "tags": [
+      7,
+      4
+    ],
+    "pos": [
+      0
+    ],
+    "skill": "강철 압축",
+    "desc": "4.5초마다 자신에게 보호막 46을 부여합니다.",
+    "icon": "gear",
+    "color": "#e4b96d",
+    "first": 24,
+    "period": 45,
+    "summary": "주기적인 보호막",
+    "frontOnly": true,
+    "foe": false,
+    "passive": "강제 이동 면역",
+    "tier": 1
+  },
+  {
+    "id": 42,
+    "name": "리브",
+    "role": "궁수",
+    "hp": 106,
+    "atk": 19,
+    "delay": 12,
+    "range": 4,
+    "tags": [
+      1,
+      5,
+      6
+    ],
+    "pos": [
+      2
+    ],
+    "skill": "서리 화살",
+    "desc": "4.7초마다 각 행의 맨 뒤 적에게 37 피해를 줍니다.",
+    "icon": "bow",
+    "color": "#87dcff",
+    "first": 35,
+    "period": 47,
+    "summary": "양쪽 후방 저격",
+    "frontOnly": false,
+    "foe": false,
+    "passive": "",
+    "tier": 2
+  },
+  {
+    "id": 43,
+    "name": "도렌",
+    "role": "포수",
+    "hp": 155,
+    "atk": 18,
+    "delay": 16,
+    "range": 3,
+    "tags": [
+      5,
+      7,
+      0
+    ],
+    "pos": [
+      1,
+      2
+    ],
+    "skill": "산탄포",
+    "desc": "5.1초마다 맨 앞 적과 같은 열의 적들에게 47 피해를 줍니다.",
+    "icon": "battle",
+    "color": "#ffb765",
+    "first": 41,
+    "period": 51,
+    "summary": "한 열 포격",
+    "frontOnly": false,
+    "foe": false,
+    "passive": "",
+    "tier": 2
+  },
+  {
+    "id": 44,
+    "name": "우르",
+    "role": "탱커",
+    "hp": 252,
+    "atk": 15,
+    "delay": 18,
+    "range": 1,
+    "tags": [
+      4,
+      6,
+      3
+    ],
+    "pos": [
+      0
+    ],
+    "skill": "동토의 수호",
+    "desc": "5.3초마다 아군 전열에 각각 보호막 36을 부여합니다.",
+    "icon": "shield",
+    "color": "#abe9ff",
+    "first": 25,
+    "period": 53,
+    "summary": "전열 전체 보호막",
+    "frontOnly": true,
+    "foe": false,
+    "passive": "강제 이동 면역",
+    "tier": 2
+  },
+  {
+    "id": 45,
+    "name": "네브",
+    "role": "검객",
+    "hp": 172,
+    "atk": 20,
+    "delay": 13,
+    "range": 2,
+    "tags": [
+      2,
+      6,
+      7,
+      5
+    ],
+    "pos": [
+      0,
+      1
+    ],
+    "skill": "빙검난무",
+    "desc": "4.9초마다 한 행에 45 피해를 주고 0.7초간 기절시킵니다.",
+    "icon": "sword",
+    "color": "#7bd9ff",
+    "first": 32,
+    "period": 49,
+    "summary": "한 행 공격 · 기절",
+    "frontOnly": false,
+    "foe": false,
+    "passive": "",
+    "tier": 3
+  },
+  {
+    "id": 46,
+    "name": "아라",
+    "role": "힐러",
+    "hp": 128,
+    "atk": 10,
+    "delay": 17,
+    "range": 4,
+    "tags": [
+      3,
+      4,
+      6,
+      1
+    ],
+    "pos": [
+      1,
+      2
+    ],
+    "skill": "겨울숲의 축복",
+    "desc": "5.6초마다 부상자 둘을 각각 26 회복합니다.",
+    "icon": "cross",
+    "color": "#a3edcd",
+    "first": 42,
+    "period": 56,
+    "summary": "부상자 두 명 회복",
+    "frontOnly": false,
+    "foe": false,
+    "passive": "",
+    "tier": 3
+  },
+  {
+    "id": 47,
+    "name": "벨",
+    "role": "사수",
+    "hp": 117,
+    "atk": 22,
+    "delay": 14,
+    "range": 4,
+    "tags": [
+      0,
+      5
+    ],
+    "pos": [
+      2
+    ],
+    "skill": "갑주 파쇄탄",
+    "desc": "4.8초마다 맨 앞 적의 보호막을 제거한 뒤 48 피해를 줍니다.",
+    "icon": "bow",
+    "color": "#ff9076",
+    "first": 30,
+    "period": 48,
+    "summary": "보호막 파괴 · 저격",
+    "frontOnly": false,
+    "foe": false,
+    "passive": "",
+    "tier": 1
+  },
+  {
+    "id": 48,
+    "name": "키로",
+    "role": "포격수",
+    "hp": 126,
+    "atk": 18,
+    "delay": 13,
+    "range": 4,
+    "tags": [
+      4,
+      5,
+      7
+    ],
+    "pos": [
+      1,
+      2
+    ],
+    "skill": "검은 깃 미사일",
+    "desc": "5.1초마다 남은 적들에게 20 피해의 미사일을 총 3발 발사합니다.",
+    "icon": "gear",
+    "color": "#c8a2ff",
+    "first": 39,
+    "period": 51,
+    "summary": "유도탄 3발",
+    "frontOnly": false,
+    "foe": false,
+    "passive": "",
+    "tier": 2
+  }
+]
