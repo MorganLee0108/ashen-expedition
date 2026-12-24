@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>잿빛 원정대 · 월영 성채</title><meta name="theme-color" content="#0a101d"><link rel="icon" href="data:,">
+<style>%%STYLE%%</style></head>
+<body>
+<main id="game" aria-label="잿빛 원정대">
+<header>
+  <div class="brand"><span id="crest"></span><h1>잿빛 원정대</h1><button class="shortcut" id="modeSwitch">연습전</button></div>
+  <div class="phase"><i></i><strong id="phase">전투 준비</strong><button id="scoutFoes" class="textButton" aria-label="적 정보" aria-haspopup="dialog"><span data-icon="skull"></span>적 정보</button><i></i></div>
+  <nav>
+    <button class="tool" id="seed" title="시드 설정" aria-label="시드 설정"><span data-icon="dice"></span><span id="seedText">000000</span></button>
+    <button class="tool square" id="help" title="전투 안내" aria-label="전투 안내" data-icon="book"></button>
+    <button class="tool square" id="sound" title="효과음" aria-label="효과음" data-icon="sound"></button>
+    <button class="tool square" id="expand" title="전체 화면" aria-label="전체 화면" data-icon="expand"></button>
+  </nav>
+</header>
+<section id="mainMenu" hidden aria-labelledby="menuTitle">
+  <div id="menuScenery" aria-hidden="true"></div>
+  <div class="menuGroup">
+    <div class="menuEmblem" aria-hidden="true"><i></i><span id="menuCrest"></span><i></i></div>
+    <h1 id="menuTitle">잿빛 원정대</h1>
+    <p class="menuChapter"><i></i>전 4장 <b>◆</b> 일식의 심연<i></i></p>
+    <div class="menuButtons">
+      <button class="menuChoice" id="continueRun" hidden><span data-icon="camp"></span><span><b>이어하기</b><small id="saveDetails"></small></span></button>
+      <button class="menuChoice" id="newGame"><span data-icon="battle"></span><b>게임 시작</b></button>
+      <button class="menuChoice" id="practice"><span data-icon="shield"></span><b>연습전</b></button>
+      <button class="menuChoice" id="collection"><span data-icon="book"></span><b>수집 도감</b></button>
+    </div>
+  </div>
+</section>
+<section id="field" aria-label="전장">
+  <canvas id="board" aria-hidden="true"></canvas>
+  <div id="slots"></div>
+  <div id="travel" hidden><div id="roadPins"></div><div id="roadStatus"></div></div>
+  <aside id="intentHUD" aria-label="적의 공격 예고" hidden>
+    <div class="intentBox castBox">
+      <div class="intentLine"><span id="castIcon"></span><b id="castName"></b><strong id="castTime"></strong><span id="castRisk"></span></div>
+      <p id="castAdvice"></p><i id="castProgress"></i>
+    </div>
+    <div class="intentBox foeBox">
+      <div class="intentLine"><span id="foeRank"></span><b id="foeTitle"></b><strong id="foeHP"></strong></div>
+      <p id="foeHint"></p><i id="foeGauge"></i>
+    </div>
+  </aside>
+  <div id="notice" role="status"></div>
+</section>
+<section id="journeyDock" hidden></section>
+<section id="dock">
+ <section id="squad">
+  <div class="rosterHead">
+    <div class="rowTitle"><span data-icon="team"></span><h2 id="squadLabel">영웅 편성</h2><strong id="count"></strong></div>
+    <p id="advice" role="status"></p>
+    <div id="fieldFunds" hidden><span id="fieldBalance"></span><button id="fieldXP" class="textButton" hidden></button></div>
+    <button id="rosterPage" class="textButton" hidden></button><button id="reset" class="textButton" title="추천 배치로 돌아가기"><span data-icon="reset"></span><span>배치 초기화</span></button>
+  </div>
+  <div id="cards" aria-label="영웅 목록"></div>
+ </section>
+ <section id="orders">
+  <div id="ready" class="orderPanel">
+    <div class="rowTitle synTitle"><span data-icon="link"></span><h2>시너지</h2><button id="synHint" class="textButton" aria-haspopup="dialog">시너지 상세</button></div>
+    <div id="tags"></div>
+    <button id="battle" class="gold major" aria-describedby="advice" aria-keyshortcuts="Space"><span data-icon="battle"></span><span>전투 시작</span></button>
+  </div>
+  <div id="details" class="orderPanel" hidden>
+   <div id="readout"></div>
+   <div class="actions"><button id="remove" class="outlined danger">배치 해제</button><button id="cancel" class="outlined">선택 취소</button></div>
+  </div>
+  <div id="fighting" class="orderPanel" hidden>
+   <div class="rowTitle"><span data-icon="battle"></span><h2 id="fightLabel">자동 전투</h2><strong id="clock">00:00</strong></div>
+   <div id="lastAction"></div>
+   <div class="actions"><button id="pause" class="outlined" aria-keyshortcuts="Space">일시정지</button><button id="speed" class="outlined" title="전투 속도 변경">1배속</button><button id="retreat" class="outlined">재정비</button></div>
+  </div>
+ </section>
+</section>
+<div id="popover" role="tooltip" hidden></div>
+<div id="overlay" hidden>
+ <section id="dialog" role="dialog" aria-modal="true" aria-label="안내" tabindex="-1"></section>
+ <div id="gearGhost" aria-hidden="true" hidden></div>
+ <div id="forgePreview" role="status" hidden></div>
+</div>
+<div id="splash"><span>월영 성채</span><small>원정을 준비하는 중…</small></div>
+<canvas id="dragSprite" hidden></canvas>
+</main>
+<script>
+const FILES=%%IMAGES%%;
+%%CODE%%
+</script>
+</body>
+</html>

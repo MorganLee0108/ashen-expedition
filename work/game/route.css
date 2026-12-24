@@ -1,0 +1,966 @@
+/* Chapter map and its encounter panels */
+.shortcut{gap:.44em;padding:.48em .8em;margin-left:.7em;border-radius:.28rem;border:1px solid #655c54;font-size:.89rem;letter-spacing:.01em;color:#f4d49b;background:#201f26;white-space:nowrap}
+.shortcut:hover{border-color:#ecc681;color:#ffdc90}
+.onMap .phase{font-size:1.17rem;letter-spacing:.05em}
+.onMap .phase i{width:3.9rem}
+#travel,#roadPins{position:absolute;inset:0;pointer-events:none}
+.mapPin{position:absolute;transform:translate(-50%,-50%);border-radius:50%;cursor:default;pointer-events:auto;touch-action:manipulation}
+.mapPin.reachable{cursor:pointer}
+#journeyDock{
+ display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) 29%;gap:1.78rem;position:relative;
+ padding:1.02rem 2.1rem 1.18rem;background:linear-gradient(#151a29,#0c101c);z-index:2;border-top:.13rem solid #997e53;
+ box-shadow:0 -.2rem .7rem #0006,inset 0 .14rem #292632
+}
+.journeySquad{min-height:0;min-width:0;display:grid;grid-template-rows:1.8rem minmax(0,1fr);gap:.75rem}
+.travelCards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.73rem;min-height:0;grid-template-rows:minmax(0,1fr)}
+.travelCards .hero{cursor:pointer;touch-action:manipulation}
+.travelOrders{display:flex;flex-direction:column;justify-content:space-between;padding-left:1.6rem;gap:.39rem;border-left:1px solid #655f5868;min-height:0}
+.travelOrders .rowTitle{height:1.8rem}
+.travelOrders .rowTitle small{color:#c2c9d4;font-weight:500;letter-spacing:0;font-size:.85rem;margin-left:.34rem}
+.travelOrders .rowTitle>.money,.travelOrders .rowTitle .supplyHint{margin-left:auto}
+.journeySquad .rowTitle strong{font-size:.88rem;margin-left:.15rem;color:var(--teal)}
+.routeMsg{font-size:.9rem;line-height:1.4;color:#d8d6d3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vacancy{display:grid;place-items:center;background:#0c111e;border:1px dashed #3e4558;border-radius:.4rem;color:#434a5c;font:normal 1.8rem Arial,sans-serif}
+.hero.unready{background:#101521;border-color:#343a4b;box-shadow:none}
+.unready canvas,.bookHero.dim canvas{filter:grayscale(.81) brightness(.52)}
+.unready .cardName,.unready .cardName small,.bookHero.dim{color:#959bad}
+.unready .role{color:#d1c6ae}
+.members .hero canvas{height:53%}
+.runLevel,.levels{display:flex;width:100%;padding:0 .68rem;justify-content:space-between;align-items:center;flex-grow:1;gap:.25em}
+.runLevel b{font-size:.98rem}.runLevel small{color:#afd7d6;font-size:.77rem}
+.levels{color:var(--gold);font:700 .84rem Arial,sans-serif}
+.miniXP{display:inline-flex;gap:.2rem;align-items:center}.miniXP em{width:.7rem;height:.36rem;background:#f7ca79}.miniXP .off{background:#3a4761}
+.runHP{width:100%;height:.18rem;background:#5d2836}.runHP i{display:block;height:100%;background:var(--teal)}
+.xpStrip,.money,.sigil,.itemSwap,.fused,.payRelic,.payRow,.offerFoot,.memberInfo,.memberName,.who,.packNav,.trail,.trail>span{display:flex;align-items:center}
+.xpStrip{justify-content:space-between;gap:.35rem;color:#cde2e1;font-size:.92rem}
+.xpStrip .outlined{padding:0 .72rem;font-size:.94rem;height:2.5rem}
+.money{display:inline-flex;gap:.32em;color:var(--gold);font-weight:700;white-space:nowrap}
+.money svg{width:1.25em;height:1.25em}
+.sigil{width:2.8rem;aspect-ratio:1;flex:none;justify-content:center;border-radius:.29rem;background:linear-gradient(135deg,#333042,#181f2d);box-shadow:inset 0 0 0 .11rem #0e1322;border:1px solid color-mix(in srgb,var(--tone) 63%,#111);color:var(--tone)}
+.sigil svg{width:65%;height:65%}
+.caption{display:flex;flex:1;text-align:left;gap:.22rem;flex-direction:column;word-break:keep-all}
+.caption b{font-size:1rem;color:#fff1d6;line-height:1.35}.caption small{font-size:.83rem;line-height:1.44;color:#c4cfda}
+.itemSwap,.recipe,.payRelic,.nothing{position:relative;gap:.68rem;border:1px solid #484c5d;border-radius:.32rem;padding:.7rem;text-align:left;justify-content:flex-start;background:linear-gradient(135deg,#212938,#121725)}
+#starterItem{width:100%;padding:.53rem .72rem}
+#starterItem>span:last-child,.fitted>small{font-size:.86rem;color:var(--gold)}
+.itemSwap:hover:not(:disabled),.recipe:hover:not(:disabled),.offerHero:hover:not(:disabled),.itemSwap.chosen{border-color:var(--gold);background:linear-gradient(130deg,#3d3228,#232234)}
+#dialog[data-page]{width:min(55rem,94%);padding:1.78rem 2.13rem 1.96rem;scrollbar-width:thin;scrollbar-color:#665845 #151c2a;overscroll-behavior:contain;touch-action:pan-y;}
+#dialog[data-page] *{touch-action:pan-y}
+#dialog[data-page] .panelTitle h2{font-size:1.72rem;margin:.48rem auto 1.15rem}
+#dialog[data-page] .panelTitle .kicker{font-size:.86rem;letter-spacing:.1em;color:#b5d3d4}
+#dialog[data-page] .panelBody{display:flex;flex-direction:column;gap:.83rem}
+#dialog[data-page] .actions{margin-top:1.09rem}
+#dialog[data-page] .actions button{height:3rem;font-size:1.02rem}
+#dialog[data-page] .actions button:disabled,.xpStrip button:disabled{opacity:.53}
+#dialog[data-page=event],#dialog[data-page=records],#dialog[data-page=ending],#dialog[data-page=stop],#dialog[data-page=chapterGuide]{width:min(45rem,93%)}
+#dialog[data-page=seedRun]{width:min(32rem,93%)}
+#dialog[data-page] .panelNote{font-size:.91rem;color:#c2cadb;line-height:1.46}
+#dialog[data-page] .storyText{margin:0 auto .52rem;max-width:36rem;color:#eee6dc}
+#dialog[data-page] .deathNote{color:#ffae95;font-size:.9rem}
+#dialog[data-page] .resInfo{margin:0}
+.offers,.itemGrid,.recipes,.relicGrid,.codexList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.72rem}
+.offerHero{overflow:hidden;display:flex;flex-direction:column;align-items:stretch;gap:0;border:1px solid #6a6872;border-radius:.46rem;background:linear-gradient(#222c42,#101929)}
+.offerHero.q2{border-color:#558fb6}.offerHero.q3{border-color:#d5a14e}
+.offerHero .portrait,.bookHero .portrait,.memberInfo .portrait{display:block;width:100%;height:7.8rem;min-height:0;background:radial-gradient(ellipse at 40% 58%,color-mix(in srgb,var(--clr) 56%,#2b3253),transparent 75%),#151c2b}
+.offerHero .pieceCopy{padding:.75rem .6rem;display:flex;flex-direction:column;gap:.33rem;font-size:.92rem;line-height:1.4}
+.pieceCopy b{font-size:1.25rem;color:var(--ink)}
+.pieceCopy b small{font-size:.84rem;margin-left:.22rem;color:#d3d7dc}
+.pieceCopy span{font-size:.82rem;color:#cbd3dd}
+.pieceCopy>span:last-child{color:#b1dcdd}
+.offerFoot{margin-top:auto;justify-content:center;gap:1rem;padding:.65rem .2rem;background:#0c13246e;border-top:1px solid #464860;font-size:.93rem;color:var(--gold)}
+#dialog[data-page=shop] .offerFoot{justify-content:space-between;padding-inline:.9rem}
+#dialog[data-page=shop] .itemGrid{grid-template-columns:1fr 1fr}
+#dialog[data-page=shop] .shopItem:last-child:nth-child(odd){grid-column:span 2}
+#dialog[data-page=shop] .offerHero .portrait{height:6.6rem}
+.offerHero:disabled,.itemSwap:disabled:not([data-action=initial],.fitted),.itemSwap.dim,.recipe:disabled{opacity:.56}
+.codexList{grid-template-columns:repeat(6,1fr);margin-bottom:.5rem}
+.bookHero{overflow:hidden;border:1px solid #404a5f;border-radius:.35rem}
+.bookHero b{display:inline-block;font-size:.9rem;margin:.38rem}
+.bookHero small{font-size:.77rem;color:#adb5c7}
+.bookHero .portrait{height:5.6rem}
+.payRow,.payRelic{justify-content:center;gap:1.1rem;font-size:.94rem;color:#f6e6c6}
+.payRelic{gap:.83rem;border-color:#7d6544;background:#2f2823}
+.subheading{color:var(--gold);font-weight:700;font-size:.96rem;text-align:left}
+.optionList{display:flex;flex-direction:column;gap:.75rem}
+.eventItem{padding:1rem 1.2rem}.optionList .sigil{width:3.4rem}
+.packNav{justify-content:center;margin-bottom:.15rem}
+.packNav button,.who button{flex:1;color:#bdc4d3;border:1px solid #3e475d;border-width:0 0 1px;min-height:2.4rem;border-radius:.25rem .25rem 0 0}
+.who{gap:.35rem;justify-content:center}
+.who button{border-width:1px;border-radius:.24rem;font-size:.9rem;min-height:2.07rem;max-width:8rem}
+.packNav button.current,.who button.current,.who button:hover,.packNav button:hover{color:var(--gold);border-color:#b49b65;background:#cdb17618}
+.memberInfo{padding:.58rem;background:#090f1e6e;border-radius:.3rem;gap:.91rem}
+.memberInfo>div:first-child{width:6.2rem;flex-shrink:0}
+.memberInfo .portrait{height:5.85rem;width:6.2rem;border-radius:.28rem}
+.memberName{color:#e6d2b4;font-size:.88rem;gap:.5rem}.memberName b{font-size:1.13rem;color:var(--ink)}
+.memberName .levels{width:auto;flex:0;white-space:nowrap;gap:.4rem}
+.detailsText{display:flex;flex-direction:column;gap:.21rem;text-align:left;word-break:keep-all}
+.detailsText>span,.detailsText>small{line-height:1.45;font-size:.86rem;color:#c5ddea}
+.detailsText>small{color:#c7cbd5}
+.nothing{display:grid;justify-content:center;align-items:center;font-size:.86rem;min-height:4.6rem;color:#868fa4;border:1px dashed #454b60;background:#111623}
+.emptyList{grid-column:1/-1;color:#abb6c9;padding:.7rem 0;font-size:.94rem}
+.lootGrid{max-height:11.5rem;overflow-y:auto;scrollbar-width:thin}
+.recipes,.relicGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.recipe{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.52rem .2rem}
+.recipe>span{font-size:.8rem;color:#b6bed0;grid-column:span 2}
+.fused{gap:.66rem}.recipe>small{color:#ecd098;font-size:.82rem}
+.trail{gap:.78rem;justify-content:center;padding:.66rem .25rem}
+.trail>span{gap:.5rem;flex-flow:column;min-width:2.65rem}
+.trail svg{width:1.8rem;height:1.8rem}
+.trail small{font-size:.85rem;white-space:nowrap}
+.hero.owned .portrait{height:53%}
+.chapterFight #fieldXP{margin:0;gap:.4rem;color:#ecc784}
+.chapterFight #fieldXP:disabled{color:#b5becc}
+.chapterFight #advice:empty{display:none}
+#runNumber{user-select:text;-webkit-user-select:text}
+
+@media(orientation:landscape) and (max-width:1000px),(orientation:landscape) and (max-height:555px){
+ .shortcut{font-size:1.04rem;margin-left:.3rem}
+ #journeyDock{grid-template-columns:minmax(0,1fr) 33%;padding:.7rem 1.15rem .88rem;gap:1rem}
+ .journeySquad{gap:.56rem}
+ .travelCards{gap:.5rem}
+ .travelOrders{padding-left:1.1rem}
+ .travelOrders .rowTitle .supplyHint{font-size:.95rem}
+ .routeMsg{font-size:1.02rem;letter-spacing:-.05em}
+ .travelOrders .rowTitle small,.xpStrip,.runLevel b,.xpStrip button,.caption b,.hero.owned .livebar>div{font-size:1.1rem}
+ .runLevel,.levels{padding:0 .34rem}.runLevel small,.levels,.caption small,.sigil+span small{font-size:.96rem}
+ .travelCards .hero .role{width:1.63rem;height:1.63rem}
+ .runLevel small{font-family:Arial,sans-serif}
+ #starterItem .caption b{font-size:1.22rem}
+ .travelOrders .major{font-size:1.33rem}
+ #dialog[data-page]{width:min(70rem,94%);max-height:96%;padding:1.2rem 1.7rem}
+ #dialog[data-page=event],#dialog[data-page=chapterGuide],#dialog[data-page=ending]{width:min(57rem,94%)}
+ #dialog[data-page] .panelTitle h2{font-size:1.55rem;margin:.24rem auto .62rem}
+ #dialog[data-page] .panelTitle .kicker,#dialog[data-page] .panelNote,.subheading,.offerFoot,.pieceCopy b small,.pieceCopy span,.pieceCopy>span:last-child,.memberName,.detailsText>small,.detailsText>span,.recipe>small,.recipe>span{font-size:1.02rem}
+ #dialog[data-page] .panelBody{gap:.57rem}
+ #dialog[data-page] .actions{margin-top:.7rem}
+ #dialog[data-page] .actions button,.who button,.packNav button{font-size:1.12rem;min-height:2.78rem}
+ .offerHero .portrait{height:8.35rem}
+ .offerHero .pieceCopy{padding:.4rem .25rem}
+ .offerHero .pieceCopy b{font-size:1.35rem}
+ .payRow,.caption small,#dialog[data-page] p{font-size:1.04rem}
+ .itemSwap,.payRelic,.nothing,.recipe{padding:.5rem}
+ .onMap .phase i,.chapterFight .phase i{width:1.1rem}
+ .onMap .phase,.chapterFight .phase{font-size:1.24rem;gap:.67rem}
+ .shortcut{padding:.51rem}
+ .shortcut svg{display:none}
+ .hero.owned .livebar>div{font-size:max(8px,.98rem)}
+ .hero.owned .livebar>div:last-child{font-size:.91rem}
+}
+@media(orientation:landscape) and (max-width:720px){
+ .onMap .phase i,.chapterFight .phase i,.routeMsg,.supplyHint{display:none}
+ .runLevel small,.levels{font-size:.88rem}
+ .runLevel b{font-size:1.0rem}
+ .brand h1{font-size:1.65rem}
+ .runLevel,.levels{padding:0 .25rem;gap:.05rem}
+ .travelOrders .major{font-size:1.26rem}
+ .miniXP em{width:.49rem}
+ .onMap .phase,.chapterFight .phase{font-size:1.32rem}
+}
+@media(max-aspect-ratio:11/10){
+ #journeyDock{display:flex;flex-direction:column;padding:1rem 1.2rem;gap:.8rem}
+ .journeySquad{flex:1;min-height:0}.travelCards{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+ .travelOrders{border:0;padding:0;min-height:12rem}.shortcut{font-size:1rem;margin-left:0}.shortcut svg,.onMap .phase i,.chapterFight .phase i{display:none}
+ .brand h1{font-size:1.19rem;letter-spacing:.01em}.onMap .phase,.chapterFight .phase{font-size:1.07rem;letter-spacing:0;justify-content:center}
+ .onMap header,.chapterFight header{grid-template-columns:1fr auto;row-gap:.1rem}
+ .onMap .phase,.chapterFight .phase{position:absolute;left:50%;top:.62rem;width:7.2rem;line-height:1.35;transform:translateX(-27%);height:auto;text-align:center}
+ .onMap .brand,.chapterFight .brand{gap:.3rem}
+ .itemGrid,.recipes{grid-template-columns:repeat(2,minmax(0,1fr))}.itemSwap{padding:.5rem;gap:.45rem}
+ .itemGrid .caption small{font-size:.93rem}
+ .codexList{grid-template-columns:repeat(3,1fr)}
+ .offerHero .portrait{height:6.4rem}.offerHero .pieceCopy{padding:.5rem .27rem}.pieceCopy span{font-size:.87rem}
+ #dialog[data-page=shop] .offerFoot{padding:.5rem .1rem;flex-direction:column;gap:.1rem}
+ #dialog[data-page]{padding-inline:1.25rem}
+ .recipes,.relicGrid{grid-template-columns:1fr}
+ .journeySquad .rosterHead{gap:.5rem}.journeySquad .rowTitle{gap:.17rem}.routeMsg{font-size:.85rem}
+ .trail{gap:.37rem}.runLevel b,.levels,.runLevel small{font-size:1rem}
+
+}
+
+/* Threats have a fixed strip above the shared battlefield. The panels cannot intercept placement taps. */
+#intentHUD{position:absolute;inset:0;pointer-events:none;container-type:size;z-index:2}
+.intentBox{
+ position:absolute;top:2.3cqh;min-width:24cqw;max-width:49cqw;
+ font-size:clamp(8px,min(1.22cqw,3.44cqh),30px);font-variant-numeric:tabular-nums;
+ padding:.42em .96em .52em;color:#fff1d1;line-height:1.26;white-space:nowrap;
+ background:linear-gradient(106deg,#0a101df7,#171825ed);border:1px solid color-mix(in srgb,var(--omen) 55%,#171728);
+ border-radius:.26em;box-shadow:0 .2em .9em #05081196,0 0 0 .15em #080e1bbb;
+}
+.castBox{left:2.2cqw;min-width:32cqw;border-left:.18em solid var(--omen)}
+.foeBox{right:2.2cqw;border-right:.18em solid var(--omen)}
+.intentLine{display:flex;gap:.64em;align-items:center;font-weight:700;min-height:1.3em}
+.intentLine b{color:#fff3dd;font-size:1.04em;letter-spacing:.045em}
+.intentLine strong{color:var(--omen)}
+#castIcon{display:inline-flex;align-items:center;color:var(--omen)}
+#castIcon svg{width:1.13em;height:1.13em}
+#castTime{border-left:1px solid #8a7e7288;padding-left:.66em;min-width:4.3em}
+#foeHP,#castRisk{margin-left:auto;font:700 .89em/1.2 Arial,"Malgun Gothic",sans-serif;color:#ffd2bd}
+#foeRank{font-size:.8em;padding:.1em .53em;border-radius:.16em;color:#131327;background:var(--omen)}
+#foeHP{color:#ffdad1;font-size:.93em}
+.intentBox p{margin:.24em 0 0;color:#d4dce7;font-weight:500;font-size:.86em;line-height:1.32}
+.intentBox i{position:absolute;bottom:-1px;left:0;height:max(2px,.18em);width:100%;background:var(--omen);box-shadow:0 0 .54em color-mix(in srgb,var(--omen) 62%,transparent)}
+.foeBox i{background:#ff7154}
+#intentHUD.countered .castBox{--omen:#69efca;border-color:#6cebd9;background:linear-gradient(110deg,#06252bf7,#0d1e28f5)}
+#intentHUD.countered #castRisk{color:#7cffda}
+#intentHUD.imminent .castBox{--omen:#ff916c;border-color:#fd8151;background:linear-gradient(110deg,#491b19f7,#191423f5)}
+#intentHUD:not([hidden])+#notice{top:43%}
+@container (max-height:340px){
+ .intentBox{top:1.7cqh;padding:.23em .68em .38em;font-size:max(8.3px,min(1.3cqw,3.95cqh))}
+ .intentBox p{margin-top:.11em;font-size:.92em}
+ .intentLine{gap:.53em}
+}
+@container (max-height:220px){
+ .intentBox{top:2px;padding:.12em .54em .21em;font-size:8.3px;line-height:1.07}
+ .intentBox p{font-size:.93em;line-height:1.14;letter-spacing:-.025em}
+ .intentLine{min-height:1.1em}
+ .intentLine b{font-size:1em}
+}
+@container (max-aspect-ratio:1/1){
+ .intentBox{top:1.35cqh;font-size:clamp(8px,2.25cqw,16px);padding:.42em .55em .5em;white-space:normal}
+ .castBox{left:1.2cqw;max-width:56cqw;width:56cqw}
+ .foeBox{right:1.2cqw;max-width:39cqw;width:39cqw}
+ .intentLine{gap:.29em}
+ #castIcon{display:none}
+ #castTime{padding-left:.3em;min-width:0}
+ #foeHP,#castRisk{font-size:.9em}
+ .intentBox p{font-size:.95em;word-break:keep-all}
+}
+
+/* Combining items never moves the slots under a held pointer. */
+.gearHeading{display:flex;align-items:center;justify-content:space-between;gap:.42rem}
+#gearHint{font-size:.87rem;font-weight:500;color:#c0cddf;text-align:right;word-break:keep-all}
+#dialog.draggingGear #gearHint{color:var(--gold)}
+#gearHint.forged{color:var(--teal);font-weight:700}
+#dialog[data-page=pack] :is(.ingredient,[data-action=bagPick]),#dialog[data-page=pack] :is(.ingredient,[data-action=bagPick]) *{touch-action:none;-webkit-touch-callout:none}
+#dialog[data-page=pack] :is(.ingredient,[data-action=bagPick]){cursor:grab}
+#dialog.draggingGear,#dialog.draggingGear *{cursor:grabbing}
+#dialog.draggingGear .itemSwap:not(.ingredient,.originGear){opacity:.46}
+#dialog.draggingGear .originGear{opacity:.72;border-color:#a3b1c8;border-style:dashed;background:#101522;filter:none}
+#dialog .wearGrid .emptyGear{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25em;
+ color:#b0bfd0;border-color:#546478;min-width:0;padding:.36rem;
+ background:radial-gradient(ellipse at 50% 50%,#182136,#0e1423);
+}
+.emptyGear .slotPlus{font:500 1.52em/1 Arial,sans-serif;color:#a7b9d1}
+.emptyGear .slotLabel{font-weight:600;line-height:1.3;white-space:nowrap}
+#dialog:not(.draggingGear) .wearGrid .equipReady,#dialog.draggingGear .wearGrid .canEquip{
+ color:#ffe29c;border-color:#ecbe69;background:linear-gradient(135deg,#45321e,#241e24);
+ box-shadow:inset 0 0 1.2rem #e791231a;
+}
+#dialog .emptyGear:enabled .slotPlus{color:inherit}
+#dialog:not(.draggingGear) .wearGrid .equipReady:is(:hover,:focus-visible),#dialog.draggingGear .wearGrid .willEquip{
+ color:#fff4c7;border:1px solid #ffe493;background:linear-gradient(135deg,#7d501f,#3c2a21);
+ box-shadow:inset 0 0 0 1px #facc77,0 0 .74rem #ffbf565e;
+}
+#dialog .wearGrid .emptyGear:enabled{cursor:pointer}
+#dialog.draggingGear .wearGrid .canEquip{cursor:grabbing}
+#dialog.draggingGear .canFuse{
+ border-color:#60e1cc;background:linear-gradient(120deg,#193d42,#132331);
+ box-shadow:inset 0 0 0 1px #64ede144,inset 0 0 1.18rem #40c6ab21;
+}
+#dialog.draggingGear .canFuse::after{
+ content:'+';display:grid;place-items:center;position:absolute;right:.17rem;top:.16rem;
+ font:700 .95rem/1 Arial,sans-serif;color:#082129;border-radius:50%;background:#75f5db;
+ width:1.06rem;height:1.06rem;box-shadow:0 0 .48rem #59f2e966
+}
+#dialog.draggingGear .willFuse{
+ border-color:#a3fff2;background:linear-gradient(120deg,#205651,#15323b);
+ box-shadow:inset 0 0 0 1px #72ffdd,0 0 .8rem #57ffd05b
+}
+#dialog.draggingGear .willFuse::after{background:#abffef;box-shadow:0 0 .6rem #76ffe8}
+#gearGhost,#forgePreview{position:absolute;z-index:5;pointer-events:none}
+#gearGhost .sigil{width:clamp(28px,2.65rem,58px);box-shadow:0 .22rem .63rem #03060ed9;border-color:var(--gold)}
+#forgePreview{
+ width:min(19rem,85%);max-width:calc(100% - 12px);font-size:clamp(11px,1rem,21px);
+ border:1px solid #e5b969;border-radius:.38em;padding:.71em .95em .69em;
+ background:linear-gradient(120deg,#292938 0%,#101624 82%);
+ box-shadow:inset 0 0 0 .19em #111522,inset 0 0 0 .23em #594e43,0 .45em 1.36em #030513c9;
+}
+.forgeParts{color:#f7d88d;font-size:.9em;line-height:1.26;text-align:center}
+.forgeProduct{display:flex;align-items:center;gap:.77em;margin:.66em 0 .58em}
+.forgeProduct .sigil{width:2.72em}
+.forgeProduct .caption b{font-size:1.09em;line-height:1.21}
+.forgeProduct .caption small{font-size:.9em;color:#dae5ef;line-height:1.35}
+.forgeDrop{font-size:.88em;font-weight:700;color:#8ef4db;border-top:1px solid #554f47;padding-top:.47em;text-align:center}
+@media(max-width:1000px),(max-height:555px){
+ #gearHint{font-size:max(8px,.98rem)}
+ #forgePreview{width:min(225px,85%)}
+}
+@media(max-height:430px){
+ #forgePreview{padding:.58em .84em}
+ .forgeProduct{margin:.38em 0}
+}
+@media(max-width:520px){
+ #gearHint{max-width:73%}
+}
+
+/* Victory choices are three whole cards. Everything in the summary is already owned. */
+#dialog[data-page=reward]{
+ width:min(94%,108dvh,55rem);padding:1.34rem 2rem 1.26rem;max-height:96%;
+ background:radial-gradient(ellipse at 50% -22%,#38425855 5%,transparent 66%),linear-gradient(#161e31,#0c1120 94%);
+}
+#dialog[data-page=reward] .panelTitle .kicker{font-size:.89rem;letter-spacing:.04em;color:#bccad9}
+#dialog[data-page=reward] .panelTitle h2{
+ margin:.44rem 0 1.27rem;display:flex;justify-content:center;align-items:center;gap:1rem;line-height:1.32;
+ font-size:1.66rem;letter-spacing:.035em;color:#ffe0a0
+}
+#dialog[data-page=reward] .panelTitle h2::before,#dialog[data-page=reward] .panelTitle h2::after{
+ content:"";width:4.1em;height:.44em;background:linear-gradient(90deg,transparent,#bf8e4b 78%,#ffe5ac);
+ clip-path:polygon(0 45%,90% 45%,95% 0,100% 50%,95% 100%,90% 55%,0 55%)
+}
+#dialog[data-page=reward] .panelTitle h2::after{transform:rotate(180deg)}
+#dialog[data-page=reward] .panelBody{gap:1.14rem}
+.rewardDeck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.22rem}
+.rewardCard{
+ --rim:#abbad2;display:grid;grid-template-rows:55% 31.5% 13.5%;align-items:stretch;justify-content:stretch;
+ position:relative;width:100%;min-width:0;aspect-ratio:4/7;gap:0;overflow:hidden;
+ border-radius:.54rem;border:2px solid var(--rim);color:#f7f2e6;
+ background:linear-gradient(#182337,#0e1422);
+ box-shadow:0 .35rem .9rem #05081182,0 0 0 .16rem #070d1a;
+ transition:transform .15s,border-color .15s,box-shadow .15s;
+}
+.rewardCard.tier2{--rim:#6dd1ff}
+.rewardCard.tier3{--rim:#ffc46d}
+.rewardCard::after{position:absolute;inset:.21rem;content:"";border:1px solid color-mix(in srgb,var(--rim) 36%,transparent);border-radius:.25rem;pointer-events:none}
+.rewardScene{position:relative;display:block;min-height:0;background:
+ radial-gradient(ellipse at 50% 68%,color-mix(in srgb,var(--ink) 62%,#343248) 0%,transparent 68%),
+ linear-gradient(180deg,#101321 2%,color-mix(in srgb,var(--ink) 22%,#171932) 58%,#0f1421)}
+.rewardFigure{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none}
+.rewardGrade,.rewardPips{position:absolute;top:.87rem;height:1.25rem;display:flex;align-items:center;color:var(--rim)}
+.rewardGrade{left:1rem;font-weight:700;letter-spacing:.08em;font-size:.9rem}
+.rewardPips{right:1.04rem;gap:.45rem}
+.rewardPips i{height:.49rem;width:.49rem;transform:rotate(45deg);background:var(--rim);box-shadow:0 0 .4rem color-mix(in srgb,var(--rim) 57%,transparent)}
+.rewardInfo{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.41rem;position:relative;
+ background:radial-gradient(ellipse at top,color-mix(in srgb,var(--rim) 11%,#131b2c),#0f1626 90%);line-height:1.25
+}
+.rewardInfo::before{content:"";position:absolute;top:0;left:4%;width:92%;height:1px;background:linear-gradient(90deg,transparent,var(--rim),transparent)}
+.rewardInfo::after{content:"";position:absolute;top:0;left:50%;width:.46rem;height:.46rem;transform:translate(-50%,-50%) rotate(45deg);background:var(--rim);border:2px solid #171c2c}
+.rewardName{display:flex;align-items:baseline;gap:.58rem;font-size:1.57rem;letter-spacing:.03em;font-weight:800}
+.rewardName small{font-size:.91rem;font-weight:500;letter-spacing:0;color:#d1d7e4}
+.rewardTags{color:var(--rim);font-size:.91rem}
+.rewardSkill{display:flex;align-items:center;justify-content:center;gap:.37rem;margin-top:.22rem;color:#ebebed;font-size:.94rem;white-space:nowrap}
+.rewardSkill svg{color:var(--rim);width:1.13em;height:1.13em}
+.rewardSkill small{padding-left:.55rem;margin-left:.12rem;border-left:1px solid #5d6272;line-height:1;color:#b6c3d5;font-size:.88rem}
+.rewardPick{display:flex;align-items:center;justify-content:center;gap:.58em;background:linear-gradient(#30374a,#1d293c);color:#ffe0a6;border-top:1px solid color-mix(in srgb,var(--rim) 45%,#303549);font-size:1.09rem;font-weight:700}
+.rewardPick small{font-size:.81em;font-weight:600;font-family:Arial,sans-serif}
+.rewardCard.rising .rewardPick{color:#89f3d8}
+.rewardCard:focus-visible{outline-offset:3px}
+@media(hover:hover){
+ .rewardCard:hover{transform:translateY(-.36rem);border-color:#ffdc8b;box-shadow:0 .32rem 1.3rem #f2b34038,0 0 0 .16rem #070d1a}
+ .rewardCard:hover .rewardPick{background:linear-gradient(#ffdf8e,#e59c46);color:#2c1906}
+}
+.rewardCard:focus-visible .rewardPick,.rewardCard:active .rewardPick{background:linear-gradient(#ffdf8e,#e59c46);color:#2c1906}
+.rewardCard:active{transform:translateY(0)}
+.rewardSummary{border-top:1px solid #77634583;padding-top:1rem;display:flex;flex-direction:column;gap:.68rem}
+.rewardSummary .payRow{flex-wrap:wrap;gap:.45em 1.44em;font-size:.95rem;color:#d6dce6}
+.rewardSummary .payRow b,.rewardSummary .payRow span{display:inline-flex;align-items:center;gap:.43em;white-space:nowrap}
+.rewardSummary .payRow b{color:var(--teal);font-size:.97em}
+.rewardSummary .payRow span:not(.money) svg{color:var(--loot,#99c6eb)}
+.rewardSummary .payRow b svg{width:1.19em;height:1.19em;border-radius:50%;background:#175554;padding:.09em}
+#dialog[data-page=reward] .deathNote{line-height:1.25;font-size:.85rem;color:#ffb199}
+@media(prefers-reduced-motion:reduce){.rewardCard{transition:none}}
+
+@media (orientation:landscape) and (max-height:560px),(orientation:landscape) and (max-width:1000px){
+ #dialog[data-page=reward]{width:min(94%,123dvh,69rem);padding:1.05rem 1.75rem 1.14rem}
+ #dialog[data-page=reward] .panelTitle .kicker{font-size:max(8.8px,1.1rem)}
+ #dialog[data-page=reward] .panelTitle h2{margin:.21rem 0 .88rem;font-size:max(12.4px,1.75rem)}
+ #dialog[data-page=reward] .panelBody{gap:1.02rem}
+ .rewardDeck{gap:1.15rem}
+ .rewardCard{aspect-ratio:5/8;border-width:1px;grid-template-rows:53% 32% 15%}
+ .rewardInfo{gap:.27rem}
+ .rewardName{font-size:max(12px,1.73rem)}
+ .rewardGrade,.rewardName small,.rewardTags,.rewardSkill,.rewardSkill small{font-size:max(8.8px,1.13rem)}
+ .rewardPick{font-size:max(9.8px,1.26rem)}
+ .rewardSummary{gap:.56rem;padding-top:.77rem}
+ .rewardSummary .payRow,#dialog[data-page=reward] .deathNote{font-size:max(9px,1.14rem)}
+}
+@media(max-aspect-ratio:11/10){
+ #dialog[data-page=reward]{width:96%;padding-inline:.9rem}
+ #dialog[data-page=reward] .panelTitle h2{font-size:1.52rem;gap:.5rem}
+ #dialog[data-page=reward] .panelTitle h2::before,#dialog[data-page=reward] .panelTitle h2::after{width:2em}
+ .rewardDeck{gap:.68rem}
+ .rewardCard{aspect-ratio:10/22;grid-template-rows:47% 36% 17%;border-width:1px}
+ .rewardGrade{top:.56rem;left:.68rem;font-size:.98rem}
+ .rewardPips{top:.56rem;right:.72rem;gap:.37rem}
+ .rewardPips i{height:.38rem;width:.38rem}
+ .rewardInfo{gap:.42rem}
+ .rewardName{font-size:1.46rem;gap:.36rem}
+ .rewardGrade,.rewardName small,.rewardTags{font-size:max(10px,1rem)}
+ .rewardName{font-size:max(14px,1.51rem)}
+ #dialog[data-page=reward] .panelTitle .kicker{font-size:max(10px,.96rem)}
+ .rewardSkill{font-size:max(11px,1.1rem);flex-wrap:wrap;gap:.27em}
+ .rewardSkill small{border:0;padding:0;margin:0;width:100%;font-size:.92em}
+ .rewardPick{font-size:1.2rem;flex-wrap:wrap;align-content:center;gap:.16rem .37rem}
+ .rewardPick small{width:100%;font-size:.84em}
+ .rewardSummary .payRow{font-size:max(10px,1.04rem);gap:.68em 1em}
+ .rewardSummary .payRow b{width:100%;justify-content:center}
+}
+
+/* Roster and preparation. Keep prices on the action, away from the current balance. */
+#cards,.travelCards{grid-auto-rows:minmax(0,1fr)}
+#cards .hero,.travelCards .hero{min-width:0;min-height:0}
+#squad,.journeySquad{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+#squad .rosterHead,.journeySquad .rosterHead{gap:1rem;min-height:2rem}
+#squad .rosterHead{gap:.88rem}
+.rosterHead .textButton,#fieldXP,.shortcut{font-weight:600}
+#reset,.journeySquad .textButton,#fieldXP{padding:.37em .76em;border:1px solid #66677a;border-radius:.33rem;background:#1b2233}
+#reset:hover,.journeySquad .textButton:hover,#fieldXP:enabled:hover{border-color:var(--gold);color:var(--gold);background:#312834}
+.rosterHead .textButton,#advice,.routeMsg{font-size:.9rem}
+#fieldFunds,#fieldBalance,.partyLevel{display:flex;align-items:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+#fieldFunds{margin-left:auto;gap:.65rem;font-size:.94rem}
+#fieldBalance{gap:.75rem}
+#fieldFunds:not([hidden])+#reset{margin-left:0}
+#fieldBalance .money,.travelOrders .money{color:#ffdb8a}
+.partyLevel{gap:.38em;font-weight:700;color:#f6eddb}
+.partyLevel small,.travelOrders .partyLevel small{font-family:Arial,sans-serif;color:#c8d6e8;font-size:.92em;font-weight:500;margin:0}
+.travelOrders h2{display:inline-flex;align-items:center;gap:.7em}
+#fieldFunds #fieldXP,#mapXP{background:#172e39;color:#9af3e2;border-color:#457a7c;gap:.48em;margin:0}
+#fieldFunds #fieldXP:disabled,#mapXP:disabled{background:#131b29;color:#aab5c9;border-color:#414858;filter:none;opacity:1}
+#fieldXP:disabled .money,#mapXP:disabled .money{color:#bcb6a9}
+#fieldXP:enabled:hover,#mapXP:enabled:hover{border-color:var(--teal)}
+#mapPack{border-color:#629c9b;color:#aefff0;background:linear-gradient(#1c3d49,#122733);font-size:1.15rem}
+#mapPack:hover{border-color:#a3ffe8}
+#mapPack svg{height:1.35em;width:1.35em}
+.journeySquad .vacancy{color:#2c3749;background:#0c121e91;border-style:solid;border-color:#2c3445}
+.vacancy svg{height:1.7rem;width:1.7rem}
+#count,.journeySquad .rowTitle strong{padding:.17em .54em;margin-left:.15em;border-radius:.27rem;background:#18424280;color:#87f3df}
+#count{font-size:1em;line-height:1.15}
+#squad #advice,.routeMsg{color:#d4deea;min-width:0}
+#squad #advice.warning{color:#ffae8a;font-weight:700}
+#squad #advice:empty{display:none}
+#journeyDock .members .hero{cursor:pointer}
+#journeyDock .runHP{height:.3rem}
+.rankHint,.benchLabel,.hero.benched:after{position:absolute;right:.35rem;line-height:1.22;font-size:.75rem;letter-spacing:-.015em;
+ border-radius:.24em;padding:.19em .42em;font-weight:700;color:#deecfd;background:#0b1425ee;border:1px solid #859cb377;pointer-events:none;white-space:nowrap}
+.rankHint{bottom:37%}
+.owned .rankHint{bottom:49%}
+.benchLabel,.hero.benched:after{top:.4rem;background:#292535;color:#ffda91;border-color:#876d48}
+.hero.benched:after{content:"대기"}
+.hero.misplaced{border-color:#ff966a;box-shadow:inset 0 0 0 1px #ff946345}
+.hero.misplaced .rankHint{color:#fff2e5;border-color:#ffad84;background:#782b21}
+.unready .rankHint,.inCombat .rankHint{display:none}
+.hero.owned .gems{top:auto;bottom:51%}
+.hero.unready .cardName{color:#b5bccb}
+.hero.unready .cardName small{color:#a4aec2}
+.hero.unready:disabled,.hero.live:disabled{cursor:default}
+.hero .cardName{gap:.35em}
+.hero .livebar{gap:.31rem;padding:.36rem .54rem}
+#cards .livebar>div,.runLevel b{font-size:.94rem}
+#cards .livebar>div:last-child,.runLevel small,.members .levels{font-size:.82rem}
+#cards .livebar .life,.runLevel small{font-family:Arial,sans-serif;font-weight:600;color:#bee5ea;font-size:.94em}
+#cards .hero.wounded .life,.hero.wounded .runLevel small{color:#ffcf83}
+#cards .hero.critical .life,.hero.critical .runLevel small{color:#ff9688}
+.wounded .livebar em,.wounded .runHP i{background:#ffba61}
+.critical .livebar em,.critical .runHP i{background:#ff7969}
+#cards .hero.wounded .livebar i,#cards .hero.critical .livebar i{height:.39rem}
+.hero.fallen .state{color:#fc9a96}
+.hero.sel{border-color:#ffde89;box-shadow:0 0 0 1px var(--gold),0 0 .55rem #fec46865}
+.tagLabel{font-size:.88rem}
+.tag.on .tagLabel{font-weight:700}
+#speed.fast{border-color:#66c0b6;color:#90ffee;background:#153137}
+#lastAction p:not(:last-child){opacity:.85}
+#lastAction span{font-size:.9em}
+#lastAction{font-size:.91rem}
+#lastAction p:last-child{font-weight:600}
+.inCombat #squad #advice{color:#ffb99c}
+.inCombat #cards .standby{display:none}
+.inCombat #cards{grid-template-columns:repeat(var(--team),minmax(0,1fr))}
+.inCombat #cards .livebar>div{font-size:1rem}
+.inCombat #cards .livebar>div:last-child{font-size:.87rem}
+.inCombat #cards .livebar i{height:.39rem}
+@media (min-aspect-ratio:1101/1000){
+ .inCombat #dock{grid-template-columns:minmax(0,1fr) 32%}
+ .inCombat #cards.few{grid-template-columns:repeat(var(--team),minmax(0,1fr))}
+ .inCombat #cards.few .hero{flex-direction:row;justify-content:flex-start}
+ .inCombat #cards.few .portrait{width:min(9.8rem,39%);height:100%;border:0;border-right:1px solid #445263}
+ .inCombat #cards.few .livebar{flex:1;height:100%;gap:.72rem;padding:.55rem .84rem}
+ .inCombat #cards.few .livebar>div{font-size:1.1rem}
+ .inCombat #cards.few .livebar>div:last-child{font-size:.94rem}
+ .inCombat #cards.few .livebar i{height:.48rem}
+}
+@media(orientation:landscape) and (min-aspect-ratio:1101/1000) and (min-width:1001px) and (min-height:561px){
+ #game{grid-template-rows:4.55rem minmax(0,1fr) 15.4rem}
+ #dock,#journeyDock{padding:1rem 1.72rem 1.1rem;column-gap:1.48rem}
+ #squad,.journeySquad{gap:.65rem}
+ #orders,.travelOrders{padding-left:1.37rem}
+ #synHint,.cardName small,.pieceCopy span,.caption small,.detailsText small{font-size:.9rem}
+ #readout p{font-size:.86rem;line-height:1.39}
+ .stat{font-size:.85rem}
+ #advice,.routeMsg,.rosterHead .textButton{font-size:.93rem}
+ #fieldBalance{gap:.85rem}
+ .journeySquad .rowTitle strong{font-size:.93rem}
+ .travelOrders .rowTitle .supplyHint{font-size:.9rem}
+ .hero .cardName{flex-direction:row;gap:.38rem}
+}
+@media(prefers-reduced-motion:reduce){
+ #game *,#game *:before,#game *:after{animation-duration:0s;transition-duration:0s}
+ .hero:hover{transform:none}
+}
+
+/* All recruitment cards show role, skill position and the outcome of the choice. */
+.offerHero{--grade:#cbd9eb;min-width:0}
+.offerHero.q2{--grade:#86d7ff}
+.offerHero.q3{--grade:#ffce73}
+.offerArt{display:block;position:relative;overflow:hidden}
+.offerArt>span,.offerArt>em{position:absolute;left:.5rem;top:.5rem;line-height:1.3;padding:.2em .46em;color:var(--grade);font-weight:700;font-size:.85rem;background:#101727ee;border:1px solid color-mix(in srgb,var(--grade) 48%,transparent);border-radius:.24rem}
+.offerArt>em{font-style:normal;left:auto;right:.5rem;top:auto;bottom:.4rem;color:#e2eeff;border-color:#68849692}
+.offerHero .pieceCopy{gap:.23rem;padding:.56rem .81rem .72rem}
+.pieceCopy strong{display:flex;gap:.38em;align-items:center;justify-content:center;font-size:.97rem;color:#9de3da;padding-top:.4rem;margin-top:.24rem;border-top:1px solid #5b698740}
+.pieceCopy strong svg{height:1em;width:1em}
+.pieceCopy>span:last-child{color:#d4deeb;word-break:keep-all}
+.offerHero:enabled:hover,.offerHero:focus-visible{border-color:#ffd990;box-shadow:0 0 .8rem #fcc36933}
+.offerHero:enabled:hover .offerFoot,.offerHero:focus-visible .offerFoot{color:#271b0e;background:#ffd58a}
+.offerHero:enabled:hover .money,.offerHero:focus-visible .money{color:#291e11}
+#dialog [data-action=buy].short{opacity:.89;border-color:#574850}
+#dialog [data-action=buy].short .money,.offerHero.short .offerFoot strong{color:#ffa894}
+.offerHero.short .portrait,.offerHero.sold .portrait{filter:saturate(.58) brightness(.66)}
+#dialog .offerFoot{gap:.26rem;white-space:nowrap}
+#dialog .shopItem>small{white-space:nowrap}
+#dialog[data-page=supply] .panelNote span{color:#91d4cd}
+#dialog .who button{gap:.3em;min-height:2.3rem}
+#dialog .who small{font-size:.84em;color:#b9c5d9}
+#dialog .who .current small{color:inherit}
+#dialog .packNav button.current{font-weight:700;box-shadow:inset 0 -.14rem #f1c879}
+#dialog .gearHeading>span{font-size:.88em;color:#c5d0e2;font-weight:500}
+#dialog .gearHeading #gearHint.forged{color:var(--teal)}
+#dialog.draggingGear .gearHeading #gearHint{color:var(--gold)}
+#dialog .itemSwap.chosen{border-color:var(--teal);background:#1b383f;box-shadow:inset 0 0 0 .08rem #68edde}
+#dialog .recipe:enabled>small{color:#8bf3e2}
+#dialog .recipe:enabled{border-color:#548d8f}
+#dialog .recipe:enabled:hover{border-color:var(--gold)}
+#dialog .recipe:disabled{opacity:.72}
+#dialog[data-page=pack] .packNav{margin-bottom:0}
+#dialog[data-page=pack] .detailsText small{line-height:1.46}
+#dialog[data-page=pack] button:focus-visible{outline-offset:-.16rem}
+@media(min-width:1001px) and (min-height:560px) {
+ #dialog[data-page=shop],#dialog[data-page=supply],#dialog[data-page=pack]{width:min(58rem,95%);padding:1.33rem 1.8rem 1.5rem}
+ #dialog[data-page=shop] .panelTitle h2,#dialog[data-page=pack] .panelTitle h2{margin:.28rem 0 .85rem;font-size:1.52rem}
+ .offerHero .portrait{height:8.3rem}
+ #dialog .pieceCopy span,.caption small,.detailsText small{font-size:.91rem}
+ .offerFoot,.packNav button,.subheading{font-size:1rem}
+ .memberName,.recipe>span,.recipe>small{font-size:.91rem}
+ .who button{font-size:.97rem}
+ .recipe{row-gap:.48rem}
+ #dialog .gearHeading>span{font-size:.91rem}
+ .packNav button,.who button{min-height:2.68rem}
+ .itemSwap .caption b{font-size:1.06rem}
+}
+@media(max-width:1000px) and (min-aspect-ratio:1101/1000),(max-height:560px) and (min-aspect-ratio:1101/1000){
+ #squad .rosterHead,.journeySquad .rosterHead{gap:.76rem;min-height:2.32rem}
+ #squad .rowTitle,.journeySquad .rowTitle{gap:.4rem;font-size:max(10px,1.12rem)}
+ #squad #advice,.routeMsg,.rosterHead .textButton,.rankHint,.hero.benched:after,.benchLabel{font-size:clamp(9px,1.19vw,1.1rem)}
+ #reset,.journeySquad .textButton,#fieldXP{padding:.36em .57em}
+ #fieldFunds{font-size:clamp(9px,1.23vw,1.18rem)}
+ #fieldBalance{gap:.59rem}
+ #cards .livebar,.inCombat #cards.few .livebar{padding:.24rem .4rem;gap:.34rem}
+ #cards .livebar>div,#cards .hero.owned .livebar>div,.runLevel b,.runLevel small,.levels,#lastAction,.tagLabel,.journeySquad .rowTitle strong{font-size:clamp(9px,1.23vw,1.19rem)}
+ #cards .livebar>div:last-child,#cards .hero.owned .livebar>div:last-child{font-size:clamp(8.6px,1.17vw,1.08rem)}
+ .inCombat #cards.few .livebar>div,.inCombat #cards.few .livebar>div:last-child{font-size:clamp(9px,1.32vw,1.32rem)}
+ #cards .hero .livebar .life{font-size:.96em}
+ #cards .hero .rankHint,.travelCards .rankHint{bottom:37%;padding:.1em .29em}
+ #cards .hero.owned .rankHint{bottom:48%}
+ .tag{gap:.25rem}
+ .tagIcon{width:2.5rem;height:2.5rem}
+ .tagIcon svg{width:1.74rem;height:1.74rem}
+ .shortcut{font-size:max(10px,1.16rem)}
+ .actions button{font-size:max(10px,1.17rem)}
+ .travelOrders .rowTitle .supplyHint,#synHint{font-size:max(9px,1.06rem)}
+ .travelOrders .rowTitle small,.xpStrip,.xpStrip .outlined{font-size:max(10px,1.1rem)}
+ #mapPack{font-size:1.38rem}
+ .offerArt>span,.offerArt>em,.pieceCopy strong,.offerFoot,.offerHero .pieceCopy span{font-size:max(9px,1.1rem)}
+ #dialog .pieceCopy{padding:.32rem .57rem .58rem}
+ #dialog .pieceCopy strong{margin-top:.06rem;padding-top:.22rem}
+ #dialog[data-page=shop] .offerHero .portrait{height:6.2rem}
+ #dialog[data-page=shop] .panelTitle h2,#dialog[data-page=pack] .panelTitle h2{margin:.22rem 0 .62rem}
+ #dialog[data-page=shop],#dialog[data-page=pack],#dialog[data-page=supply]{width:min(72rem,96%);padding:1.15rem 1.7rem 1.4rem}
+ #dialog[data-page=pack] .panelBody,#dialog[data-page=shop] .panelBody{gap:.72rem}
+ #dialog[data-page=pack] .actions button,#dialog[data-page=shop] .actions button{height:3.45rem;font-size:max(10px,1.23rem)}
+ #dialog .who button{min-height:2.94rem}
+ #dialog .gearHeading>span,#dialog .detailsText small{font-size:max(9px,1.09rem)}
+}
+@media(max-width:720px) and (min-aspect-ratio:1101/1000){
+ #squad .rosterHead,.journeySquad .rosterHead{gap:.59rem}
+ #squad .rowTitle,.journeySquad .rowTitle{gap:.3rem}
+ #fieldFunds{gap:.46rem}
+ #fieldBalance{gap:.48rem}
+ #reset,.journeySquad .textButton,#fieldXP{padding:.35em .43em;gap:.3em}
+ .rosterHead .textButton svg,.journeySquad .rowTitle svg{display:none}
+ #fieldXP .money svg{display:block}
+ #cards .livebar,.inCombat #cards.few .livebar{padding:.17rem .31rem;gap:.31rem}
+ #cards .livebar>div,#cards .hero.owned .livebar>div,.runLevel b,.runLevel small,.levels,.tagLabel{font-size:8.9px}
+ #cards .livebar>div:last-child,#cards .hero.owned .livebar>div:last-child{font-size:8.1px;letter-spacing:-.03em}
+ .inCombat #cards.few .portrait{width:33%}
+ #cards .hero .rankHint,.travelCards .rankHint,.hero.benched:after,.benchLabel{font-size:8px}
+ #game #squad #advice{font-size:9px}
+ #game .rosterHead .rowTitle{gap:.2rem}
+ #game .rosterHead #count{padding:.14em .28em}
+ #game .rosterHead #fieldXP,#game #reset{padding:.35em .44em;gap:.26em}
+ #game #fieldBalance .partyLevel{gap:.25em}
+ #game #fieldFunds {font-size:9px}
+ .hero .gems{display:none}
+ .hero .cardName{flex-direction:column;gap:.05rem}
+ .hero .cardName small{font-size:8px}
+ #cards .hero.benched .role{display:none}
+ .hero.owned .livebar .life{letter-spacing:-.03em}
+ .travelOrders .rowTitle .supplyHint{font-size:8px}
+ .travelOrders .rowTitle h2,.travelOrders .rowTitle small,.xpStrip,.xpStrip .outlined{font-size:9px}
+ #lastAction{font-size:8.8px}
+ #dialog[data-page=shop] .offerFoot{padding:.42rem .4rem}
+}
+
+/* Tall screens. Give the advice and touch controls their own lines. */
+@media(max-aspect-ratio:11/10){
+ #game{width:100%;height:100dvh;grid-template-rows:clamp(60px,7.9dvh,78px) minmax(0,1fr) min(54dvh,46rem)}
+ #game header{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) auto;gap:0;padding:0 1rem}
+ #game header .brand{gap:.52rem}
+ #game .brand h1{font-size:max(13px,1.3rem);letter-spacing:.015em;white-space:nowrap}
+ #game .brand .shortcut{font-size:max(11px,1rem);padding:.51em .64em;min-height:31px;margin-left:.34rem}
+ #game header .phase{position:static;grid-column:1/-1;grid-row:2;transform:none;display:flex;width:100%;height:auto;justify-content:center;padding:0 0 .38rem;white-space:nowrap;font-size:max(12px,1.09rem);gap:1.15rem}
+ #game header .phase i{display:block;width:5rem}
+ header nav{gap:max(4px,.42rem)}
+ #game header .tool{height:max(32px,2.6rem);min-width:max(32px,2.6rem)}
+ header .tool svg{width:max(16px,1.45rem);height:max(16px,1.45rem)}
+ #dock,#journeyDock{padding:1rem 1.16rem 1.1rem;gap:1rem}
+ #squad,.journeySquad{gap:.62rem;min-height:0}
+ #squad .rosterHead,.journeySquad .rosterHead{flex-wrap:wrap;gap:.36rem .62rem}
+ #squad .rowTitle,.journeySquad .rowTitle{font-size:1.14rem;gap:.38rem}
+ #squad .rowTitle h2,.journeySquad .rowTitle h2,.travelOrders h2,.synTitle h2,#fightLabel{font-size:1.2rem}
+ #squad #advice,.journeySquad .routeMsg{display:block;order:4;width:100%;font-size:1.14rem;line-height:1.4}
+ .rosterHead .textButton,.journeySquad .rowTitle strong,#fieldFunds{font-size:1.1rem}
+ #reset,.journeySquad .textButton,#fieldXP{min-height:max(31px,2.5rem);padding:.44em .66em}
+ #cards,.travelCards{gap:.64rem}
+ #cards .livebar,.members .runLevel,.members .levels{padding-inline:.64rem}
+ #cards .livebar{padding-block:.27rem;gap:.29rem}
+ #cards .livebar>div,.runLevel b,.inCombat #cards .livebar>div{font-size:1.2rem}
+ #cards .hero .livebar>div:last-child,.runLevel small,.members .levels,.hero .cardName small{font-size:1.03rem}
+ #cards .hero .livebar .life{font-size:.93em}
+ .hero .rankHint,.hero.benched:after,.benchLabel{font-size:.94rem}
+ .hero .mark{width:1.61rem;height:1.61rem}
+ #orders{min-height:0;height:12.5rem;flex:none}
+ #synHint{display:block;font-size:1.1rem}
+ .tag{flex-direction:column;gap:.3rem;min-height:4.5rem}
+ .tagIcon{width:2.65rem;height:2.65rem}
+ .tagIcon svg{width:1.8rem;height:1.8rem}
+ .tagLabel,.travelOrders .rowTitle small,.travelOrders .rowTitle .supplyHint,.partyLevel,.xpStrip,.xpStrip .outlined,#starterItem>span:last-child{font-size:1.1rem}
+ #mapPack,#game .major{height:4.5rem;min-height:40px;font-size:1.45rem}
+ .travelOrders{min-height:12.8rem;gap:.55rem}
+ .travelOrders .rowTitle{height:auto}
+ #starterItem{padding:.49rem .85rem;font-size:1.2rem}
+ #starterItem .caption b{font-size:1.18rem}
+ #starterItem .caption small{font-size:1.06rem}
+ #starterItem .sigil{width:3.2rem;height:3.2rem}
+ .travelOrders .money{font-size:1.12rem}
+ #mapXP{min-height:3.3rem}
+ #squad .rosterHead .rowTitle{white-space:nowrap}
+ .inCombat #squad #advice{width:auto;margin-left:auto}
+ .inCombat #cards{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+ .inCombat #cards.few{grid-template-columns:repeat(var(--team),minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
+ .inCombat #cards.few .portrait{height:62%}
+ .inCombat #cards.few .livebar{height:38%;gap:.72rem}
+ .inCombat #cards.few .livebar>div{font-size:1.24rem}
+ .inCombat #cards.few .livebar>div:last-child{font-size:1.15rem}
+ #lastAction,.bio,.stat,.spell,#readout p{font-size:1.16rem}
+ .bio small{font-size:1rem}
+ #readout p{min-height:auto;line-height:1.42}
+ #game #orders .actions button{height:3.65rem;font-size:1.23rem}
+ #popover{font-size:1.23rem;width:27rem}
+ #clock{font-size:1.45rem}
+}
+@media(max-aspect-ratio:11/10) and (max-width:520px){
+ #game{grid-template-rows:clamp(60px,8.2dvh,74px) minmax(0,1fr) clamp(324px,51dvh,46rem)}
+ #game header{padding-inline:9px}
+ #game header .brand{gap:4px}
+ #game .brand h1{font-size:13px}
+ #game .brand .shortcut{margin-left:2px;font-size:11px;letter-spacing:-.02em}
+ #crest svg{height:24px;width:24px}
+ #game .hero .cardName{font-size:clamp(12px,3.36vw,15px);gap:4px}
+ #game .hero .cardName small{font-size:clamp(10px,2.96vw,13px)}
+ #dock,#journeyDock{padding:8px 10px max(9px,env(safe-area-inset-bottom));gap:9px}
+ #squad #advice,.journeySquad .routeMsg{font-size:12px}
+ #squad .rowTitle h2,.journeySquad .rowTitle h2,.travelOrders h2,.synTitle h2,#fightLabel,#count,.journeySquad .rowTitle strong{font-size:12px}
+ .rosterHead .textButton,#fieldFunds{font-size:11px;letter-spacing:-.01em}
+ #fieldBalance .partyLevel,#fieldBalance .money{font-size:11px}
+ #fieldBalance{gap:7px}
+ #fieldFunds{gap:7px}
+ #fieldXP .money{font-size:11px;gap:2px}
+ #cards .livebar,.members .runLevel,.members .levels{padding-inline:6px}
+ .hero .rankHint,.hero.benched:after,.benchLabel{font-size:10px}
+ #cards .livebar>div,.runLevel b,.inCombat #cards .livebar>div{font-size:12px}
+ #cards .hero .livebar>div:last-child,.runLevel small,.members .levels{font-size:11px}
+ #cards .hero .livebar .life{font-size:11px}
+ .journeySquad .vacancy svg{width:24px;height:24px}
+ #orders{height:clamp(128px,18.8dvh,173px);min-height:0;flex:none}
+ .travelOrders{min-height:127px}
+ #mapXP{min-height:35px;font-size:12px}
+ .travelOrders .rowTitle .supplyHint,.travelOrders .partyLevel,.travelOrders .money,.xpStrip,#starterItem .caption b,#starterItem>span:last-child{font-size:12px}
+ #starterItem .caption small,#synHint{font-size:11px}
+ #mapPack,#game .major{height:clamp(40px,5.55dvh,50px);font-size:15px}
+ .tagIcon{width:26px;height:26px}
+ .tagIcon svg{width:18px;height:18px}
+ .tagLabel{font-size:12px}
+ .bio,.spell,#lastAction,#readout p,#popover{font-size:12px}
+ .bio small,.stat{font-size:11.5px}
+ #game #orders .actions button{height:clamp(32px,4.64dvh,40px);font-size:13px}
+ #clock{font-size:15px}
+ #dialog[data-page]:not([data-page=reward]){width:96%;padding:15px 12px 14px}
+ #dialog[data-page]:not([data-page=reward]) .panelBody{gap:10px}
+ #dialog[data-page]:not([data-page=reward]) .panelTitle h2{font-size:17px;margin:6px auto 12px;letter-spacing:0}
+ #dialog[data-page] .panelTitle .kicker,#dialog[data-page] .panelNote{font-size:12px}
+ #dialog .close{width:34px;height:34px;top:4px;right:4px;font-size:13px}
+ #dialog[data-page] .actions button,.packNav button,#dialog .who button{font-size:12px;min-height:37px}
+ .offers,.itemGrid,.recipes,.relicGrid{gap:6px}
+ .offerArt>span,.offerArt>em{font-size:10px;padding:1px 4px}
+ .offerArt .portrait,#dialog[data-page=shop] .offerHero .portrait{height:clamp(64px,20.8vw,91px)}
+ #dialog .offerHero .pieceCopy{padding:6px 3px 8px;gap:4px;flex:1}
+ .pieceCopy b{font-size:13px}
+ .pieceCopy b small{font-size:11px}
+ .pieceCopy span{font-size:11px;line-height:1.35;letter-spacing:-.03em}
+ .pieceCopy strong{margin-top:auto;font-size:11px}
+ .pieceCopy>span:last-child{font-size:11px;min-height:2.7em}
+ #dialog .offerFoot,#dialog[data-page=shop] .offerFoot{font-size:11px;padding:6px 2px;justify-content:center;gap:5px;flex-direction:column;letter-spacing:-.045em}
+ #dialog .offerFoot .money,.shopItem .money{font-size:12px}
+ #dialog[data-page=supply] .itemGrid{grid-template-columns:1fr}
+ #dialog .itemSwap{padding:7px 8px;gap:6px}
+ #dialog[data-page=supply] .caption{flex-flow:row wrap;align-items:center;justify-content:space-between}
+ #dialog[data-page=supply] .panelNote span{display:block}
+ #dialog .itemSwap .caption b,#dialog .caption b,.subheading,.memberName,.bookHero b{font-size:12px}
+ #dialog .itemSwap .caption small,#dialog .recipe>span,#dialog .recipe>small,#dialog .caption small,#dialog .gearHeading>span,#dialog .detailsText small,#dialog .detailsText>span,.bookHero small,.shopItem>small,.nothing{font-size:11px;line-height:1.4}
+ #dialog .sigil{width:27px;height:27px}
+ #dialog .who button{min-width:0;gap:1px;flex-direction:column;font-size:12px;padding:4px 1px}
+ #dialog .memberName{gap:4px;flex-wrap:wrap}
+ #dialog .memberName b{font-size:13px}
+ #dialog .memberName .levels{font-size:11px}
+ #dialog .wearGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #dialog .wearGrid .itemSwap,.recipe .fused{flex-direction:column;align-items:center;justify-content:center}
+ #dialog .wearGrid .caption,#dialog .recipe .caption{text-align:center}
+ #dialog .wearGrid .itemSwap{padding:6px 3px}
+ #dialog .recipe{grid-template-columns:1fr;gap:5px;text-align:center}
+ #dialog .recipe>span{grid-column:1}
+ #dialog .recipe>small{text-align:center}
+ #dialog .recipe .fused{gap:4px}
+ #dialog .lootGrid{max-height:min(23dvh,166px)}
+ #dialog .emptyList{font-size:12px}
+}
+@media(max-aspect-ratio:11/10) and (max-width:370px){
+ #game .brand .shortcut{padding-inline:4px;font-size:10px}
+ #game .brand h1{font-size:12px}
+ #game .brand #crest{display:none}
+ #game header .tool{min-width:30px;height:30px}
+ #game header nav{gap:3px}
+ #squad .rosterHead,.journeySquad .rosterHead{column-gap:3px}
+ #fieldFunds,#fieldXP,#fieldBalance .partyLevel,#fieldBalance .money,#fieldXP .money,#reset{font-size:10px;gap:3px}
+ #fieldBalance .partyLevel{gap:2px}
+ #squad .rosterHead .rowTitle{gap:2px}
+ #count{padding:.15em .32em}
+ #fieldFunds #fieldXP{gap:3px}
+ #squad .rowTitle>span:has(svg),#reset>span:first-child{display:none}
+ #cards .hero .livebar{padding-inline:4px}
+ #game .hero .cardName{font-size:11px}
+ #game .hero .cardName small{font-size:10px}
+ #fieldBalance,#fieldFunds{gap:4px}
+ #fieldXP,#reset{padding:.32em .4em}
+ #reset svg,#squad .rowTitle svg{display:none}
+ #cards .livebar>div,#cards .hero .livebar .life,.runLevel b,.runLevel small{font-size:10.5px}
+ #cards .hero .livebar>div:last-child,.members .levels{font-size:10px}
+ .pieceCopy b small{display:block}
+ #dialog .pieceCopy span,#dialog .offerFoot,#dialog[data-page=shop] .offerFoot{font-size:10px}
+}
+@media(max-aspect-ratio:11/10) and (max-height:718px){
+ #squad .rosterHead,.journeySquad .rosterHead{row-gap:1px}
+ #squad #advice,.journeySquad .routeMsg{font-size:11px}
+ #squad,.journeySquad,#cards,.travelCards,#dock,#journeyDock{gap:5px}
+ #dock,#journeyDock{padding:5px 8px 6px}
+ #reset,#fieldXP,.journeySquad .textButton{min-height:26px}
+ #cards .livebar,.members .runLevel,.members .levels{padding-block:.1rem}
+ .hero .gems{display:none}
+ #readout p,#lastAction{font-size:11px;line-height:1.3}
+ #game #orders .actions button{height:31px}
+ .tagIcon{height:23px;width:23px}
+ .tagLabel{font-size:11px}
+ .travelOrders{min-height:112px;gap:4px}
+ #mapXP{min-height:29px}
+}
+
+@media(max-width:720px) and (min-aspect-ratio:1101/1000){
+ .hero.owned .state span{display:none}
+ .hero.owned .state{font-family:Arial,sans-serif;font-size:8px;letter-spacing:-.04em}
+ #cards .hero.owned .livebar{padding-inline:.24rem}
+}
+@media(max-width:520px) and (max-height:748px) and (orientation:portrait){
+ #cards .hero .livebar{padding:0 4px;gap:2px;line-height:1.08}
+ #cards .hero .livebar>div:last-child{font-size:10px}
+ .hero .livebar i{height:2.5px}
+ #game .hero .rankHint{padding:.13em .26em;font-size:9px}
+ .hero.owned .state span{display:none}
+ #dialog .emptyList{font-size:11px}
+}
+/* Stack enemy intent and target panels when there is room above the sprites. */
+@container (max-width:520px) and (min-height:290px){
+ .intentBox{left:2.4cqw;right:auto;width:95.2cqw;max-width:none;min-width:0;white-space:normal;font-size:clamp(11px,3.25cqw,14px);padding:.34em .76em .44em}
+ .intentLine{gap:.54em;min-height:1.15em;line-height:1.2}
+ .intentBox p{font-size:.91em;line-height:1.25;margin-top:.16em;word-break:keep-all}
+ .castBox{top:1.8cqh}
+ .foeBox{top:calc(1.8cqh + 3.55em + 6px)}
+ #castIcon{display:inline-flex}
+ #castTime{padding-left:.58em}
+}
+@container (max-width:520px) and (max-height:289.99px){
+ .intentBox{top:1.5cqh;font-size:clamp(8.5px,2.39cqw,11px);padding:.25em .52em .4em;white-space:normal}
+ .castBox{left:1.25cqw;max-width:53cqw;width:53cqw}
+ .foeBox{right:1.25cqw;max-width:43cqw;width:43cqw}
+ .intentLine{gap:.28em;min-height:1.08em;line-height:1.1;white-space:nowrap}
+ .intentLine b{letter-spacing:-.02em}
+ #castIcon{display:none}
+ #castTime{padding-left:.27em;min-width:0}
+ #foeHP,#castRisk{font-size:.93em}
+ .intentBox p{font-size:1em;line-height:1.15;letter-spacing:0;margin-top:.21em;word-break:keep-all}
+}
+
+@media(max-aspect-ratio:11/10) and (min-width:521px){
+ #squad .rosterHead,.journeySquad .rosterHead{flex-wrap:nowrap}
+ #squad #advice,.journeySquad .routeMsg{order:0;width:auto;font-size:1.035rem}
+ #cards .hero .livebar{padding-block:.16rem;gap:.26rem}
+ #cards .livebar>div,.inCombat #cards .livebar>div{font-size:1.13rem}
+ #cards .hero .livebar>div:last-child{font-size:1rem}
+ #game #orders .actions button{height:3rem}
+ #readout p,.bio,.stat,.spell,#lastAction{font-size:1.05rem;line-height:1.34}
+ #game .major{height:3.95rem}
+ .hero.owned .rankHint{bottom:50%}
+ .hero .rankHint{padding:.13em .32em}
+ .inCombat #cards.few .livebar>div:last-child{font-size:1.08rem}
+}
+#dialog:is([data-page=pack],[data-page=shop]){
+ padding-bottom:0;scroll-padding-bottom:4.8rem
+}
+#dialog:is([data-page=pack],[data-page=shop])>.actions{
+ position:sticky;bottom:0;margin-top:.45rem;padding:.65rem 0 1.05rem;z-index:2;
+ background:linear-gradient(0deg,#101727 78%,#101727f2);box-shadow:0 -.26rem .53rem #10172770
+}
+#dialog .lootGrid{scrollbar-color:#8797af #0d1321;scroll-padding:.3rem}
+@media(min-aspect-ratio:1101/1000) and (min-width:1001px) and (min-height:561px){
+ #dialog .lootGrid{grid-auto-rows:minmax(4.68rem,auto);max-height:10.08rem}
+}
+@media(min-aspect-ratio:1101/1000) and (max-height:560px){
+ #dialog .lootGrid{max-height:min(10.3rem,22dvh)}
+ #dialog:is([data-page=pack],[data-page=shop])>.actions{padding:.48rem 0 .97rem;margin-top:.35rem}
+}
+
+/* One choice per screen. The second draw is reserved for unowned relics. */
+#dialog[data-page=reward] .panelTitle .kicker{display:flex;align-items:center;justify-content:center;gap:1em}
+.rateButton{border:1px solid #6b706f;color:#f9ddac;background:#24293a;border-radius:.28rem;font-size:1em;font-weight:600;letter-spacing:0;padding:.32em .77em}
+.rateButton:hover,.rateButton:focus-visible{color:#ffdd86;border-color:#ffcf80;background:#40312b}
+#dialog[data-page=reward] .rewardNext{font-size:.94rem;color:#a2eee1;display:flex;gap:.35em;align-items:center;justify-content:center;margin-top:-.5rem}
+.rewardDeck{--cardGap:1.22rem;gap:var(--cardGap)}
+.relicDeck{grid-template-columns:repeat(var(--choices),calc((100% - 2 * var(--cardGap)) / 3));justify-content:center}
+.rewardCard.relicCard{--rim:#75e6cf}
+.relicCard .rewardPips svg{width:1.1em;height:1.1em}
+.lootCard .rewardInfo{padding:.17rem .65rem;gap:.33rem}
+.lootCard .rewardName{font-size:1.33rem;white-space:nowrap;line-height:1.32;letter-spacing:0}
+.lootKind{color:var(--rim);font-size:.89rem;font-weight:600}
+.lootEffect{color:#e0e9f4;display:flex;flex-direction:column;gap:.1em;word-break:keep-all;font-size:.94rem;line-height:1.38;letter-spacing:-.02em}
+.lootCard .rewardPick svg{width:1.22em;height:1.22em}
+#dialog[data-page=rates]{width:min(44rem,95%)}
+#dialog[data-page=rates] .middleOdds{color:var(--gold);font-weight:700}
+#dialog[data-page=rates] .panelNote{text-align:left;word-break:keep-all;line-height:1.6}
+.rateTable{width:100%;font-size:.96rem;line-height:1.45;border-spacing:0;border-collapse:collapse;background:#0d1525;font-variant-numeric:tabular-nums;margin:.35rem 0}
+.rateTable :is(th,td){padding:.65em .32em;border-bottom:1px solid #42475b}
+.rateTable thead{background:#252f41;color:#ccdbee}
+.rateTable tr>:nth-child(3){color:#80d5ff}
+.rateTable tr>:nth-child(4){color:#ffce75}
+.rateTable tbody th{font-weight:600}
+#dialog[data-page=shop]>.actions .reroll{gap:.55em;white-space:nowrap;flex:1.24;color:#9deedd;border-color:#518c91;background:#12333e}
+#dialog[data-page=shop] .reroll:enabled:hover{background:#1c4950;border-color:#95ead6}
+#dialog[data-page=shop] .reroll:disabled{color:#8998ac;background:#151f2d;border-color:#404f61;cursor:not-allowed}
+.reroll .money{gap:.18em;align-items:center;font-variant-numeric:tabular-nums}
+.reroll .money svg{width:1.09em;height:1.09em}
+@media(max-width:600px){
+ #dialog[data-page=shop]>.actions{gap:.4rem}
+ #dialog[data-page=shop]>.actions button{min-width:0;white-space:nowrap;padding:0 .34em;font-size:clamp(10px,3vw,13px)}
+ #dialog[data-page=shop]>.actions .reroll{gap:.32em;flex:1.38}
+}
+@media(max-width:380px){#dialog[data-page=shop] .reroll>svg{display:none}}
+@media(orientation:landscape) and (max-height:560px),(orientation:landscape) and (max-width:1000px){
+ #dialog[data-page=reward]{width:min(95%,116dvh,68rem);padding:.85rem 1.45rem .95rem}
+ #dialog[data-page=reward] .panelBody{gap:.78rem}
+ #dialog[data-page=reward] .panelTitle h2{margin:.21rem auto .78rem}
+ #dialog[data-page=reward] .rewardSummary{padding-top:.65rem;gap:.25rem}
+ #dialog[data-page=reward] .rewardNext{font-size:max(9px,1.1rem);margin-top:-.4rem;line-height:1.18}
+ .rewardDeck{--cardGap:1rem}
+ .lootCard .rewardInfo{padding:.12rem .42rem;gap:.19rem}
+ .lootCard .rewardName{font-size:max(11px,1.39rem)}
+ .lootEffect,.lootKind{font-size:max(8.5px,1.07rem);line-height:1.23}
+ .rateTable,#dialog[data-page=rates] .panelNote{font-size:max(10px,1.18rem)}
+ #dialog[data-page=rates]{width:min(59rem,94%)}
+ #dialog[data-page=rates]{padding-block:1.2rem}
+ #dialog[data-page=rates] .panelBody{gap:.36rem}
+ #dialog[data-page=rates] .panelTitle h2{margin:.24rem auto .7rem}
+ #dialog[data-page=rates] .rateTable :is(th,td){padding:.43em .3em}
+ #dialog[data-page=rates] .actions{margin-top:.86rem}
+ .rateButton{font-size:max(9px,1.14rem)}
+}
+@media(max-aspect-ratio:11/10){
+ .rewardDeck{--cardGap:.67rem}
+ .rateButton{padding:.44em .71em;font-size:max(11px,1.15rem)}
+ #dialog[data-page=reward] .panelTitle .kicker{font-size:max(10px,1.12rem);gap:.64em;letter-spacing:0}
+ #dialog[data-page=reward] .panelTitle h2{font-size:max(13px,1.54rem);gap:.43em;letter-spacing:.02em}
+ #dialog[data-page=reward] .panelTitle h2:before,#dialog[data-page=reward] .panelTitle h2:after{width:2.1em}
+ #dialog[data-page=reward] .rewardNext{font-size:max(11px,1.15rem);margin-top:0}
+ .lootCard .rewardInfo{padding:.1rem .42rem;gap:.3rem}
+ .lootCard .rewardName{font-size:max(12px,1.39rem);letter-spacing:-.03em}
+ .lootEffect,.lootKind{font-size:max(10px,1.18rem);line-height:1.28}
+ .relicCard .lootEffect{font-size:max(10px,1.2rem);line-height:1.34}
+ .rateTable,#dialog[data-page=rates] p{font-size:max(12px,1.22rem)}
+}
+@media(max-width:375px) and (orientation:portrait){
+ #dialog[data-page=reward] .panelTitle h2{letter-spacing:-.025em}
+ .lootCard .rewardName{font-size:clamp(11px,3.55vw,13px)}
+ .relicCard .rewardInfo{padding-inline:.24rem}
+ .lootEffect{letter-spacing:-.04em}
+}
+
+/* Chapter passage, campaign record and last victory */
+#dialog[data-page=passage]{width:min(45rem,94%)}
+.crossing{position:relative;overflow:hidden;border-radius:.3rem;border:1px solid #a98a54;background:#111321}
+.crossing canvas{display:block;width:100%;height:auto}
+.crossing>div{position:absolute;inset:0 36% 0 5%;display:flex;justify-content:center;align-items:start;flex-direction:column;color:#fff3d6;gap:.38rem;text-shadow:0 2px 3px #040815,0 0 9px #02020b}
+.crossing strong{font:700 1.64rem/1.25 Batang,"Malgun Gothic",serif;letter-spacing:.045em}
+.crossing small{font-size:.99rem;font-weight:700;color:#ffcf80}
+.campaignTrack{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:.32rem 0}
+.campaignTrack:before{content:"";position:absolute;top:49%;left:9%;right:9%;border-top:1px solid #675946}
+.milestone{isolation:isolate;display:grid;place-items:center;gap:.4rem;color:#a4aabb}
+.milestone b,.milestone small{font-size:.86rem;letter-spacing:-.04em;white-space:nowrap;font-weight:600}
+.milestone>div{position:relative;width:min(4rem,75%);aspect-ratio:1;border:2px solid #5c5962;box-shadow:0 0 0 3px #101421;border-radius:50%;background:#191d2d}
+.milestone canvas{display:block;height:100%;width:100%;border-radius:50%;opacity:.68;filter:grayscale(.65)}
+.milestone.passed{color:#81dcca}
+.milestone.current{color:#ffdc8e}
+.milestone.passed>div,.milestone.current>div{border-color:currentColor}
+.milestone.current>div{box-shadow:0 0 0 2px #221915,0 0 0 3px #dfb464,0 0 1rem #ffaa404d;background:#492d2c}
+.milestone.current canvas{filter:none;opacity:1}
+.milestone.passed i{position:absolute;right:-.21rem;bottom:-.07rem;background:#103d40;border-radius:50%;border:1px solid;display:grid;place-items:center;width:38%;height:38%}
+.milestone i svg{width:85%;height:auto}
+#dialog .crossingHint{font-size:1rem;color:#ffe4b1;max-width:37em;margin:0 auto}
+#dialog:is([data-page=ending],[data-page=passage],[data-page=records]) p{word-break:keep-all;overflow-wrap:break-word}
+@media(max-height:500px) and (orientation:landscape){
+ #dialog:is([data-page=ending],[data-page=passage]){width:min(93%,780px);padding:1.2rem 1.6rem}
+ #dialog:is([data-page=ending],[data-page=passage]) .panelBody:has(.crossing){display:grid;grid-template-columns:.94fr 1.06fr;align-items:center;gap:.74rem 1.4rem}
+ .crossing{grid-row:1/3}
+ #dialog:is([data-page=ending],[data-page=passage]) .actions button{min-height:32px;font-size:max(10px,1.08rem)}
+ #dialog:is([data-page=ending],[data-page=passage]) p{font-size:max(9px,1.04rem)}
+ .crossing>div{right:28%}.crossing strong{font-size:1.4rem}
+ .milestone>div{width:min(3.35rem,76%)}
+ .milestone small{font-size:clamp(8.1px,1.42vw,10px)}
+ #dialog[data-page=passage] .panelNote,#dialog[data-page=ending] .panelNote{grid-column:1/-1}
+ #dialog[data-page=ending] .resInfo{grid-column:1/-1;padding:.33rem 0}
+ #dialog[data-page=ending] .resInfo b{display:inline-block;margin:0 0 0 .5rem}
+}
+@media(max-width:600px) and (orientation:portrait){
+ #dialog[data-page=passage]{padding:18px 12px}
+ .crossing strong{font-size:clamp(15px,5vw,21px)}
+ .crossing small{font-size:11px}
+ #dialog .crossingHint{font-size:13px}
+ .milestone small,.milestone b{font-size:clamp(8.2px,2.5vw,12px)}
+ .milestone>div{width:min(11vw,59px)}
+ .milestone{gap:7px}
+ .trail{flex-wrap:wrap}
+ #dialog:is([data-page=ending],[data-page=passage]) .actions button{font-size:13px;min-height:44px}
+}

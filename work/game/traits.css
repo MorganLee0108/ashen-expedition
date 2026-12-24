@@ -1,0 +1,322 @@
+/* Hero affiliations remain visible without opening a detail view. */
+.traitNames{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;gap:.22em;font-weight:700;line-height:1.34;letter-spacing:-.04em}
+.traitNames .traitName{color:var(--ink);font-size:inherit;font-style:normal;white-space:nowrap;line-height:inherit}
+.traitName+.traitName:before{content:"·";margin-right:.22em;color:#878a9c}
+.traitName i{font-size:.85em;font-style:normal;color:#89ffcb;letter-spacing:-.04em}
+.hero>.traitNames{pointer-events:none;position:absolute;bottom:35%;left:0;right:0;background:linear-gradient(90deg,#090d19c9,#080e1dfa,#090d19c9);padding:.19em 0;font-size:clamp(9px,.82vw,16px);text-shadow:0 1px 1px #000}
+.hero.owned>.traitNames,.members .hero>.traitNames{bottom:47%}
+.inCombat .hero>.traitNames,.hero>.role,#cards .hero .gems{display:none}
+#game #cards .hero .rankHint{top:.29rem;bottom:auto;left:.29rem;right:auto;line-height:1.15;padding:.16em .34em}
+.hero.traitMatch,.hero.traitMatch:disabled{outline:2px solid var(--match);outline-offset:-2px;box-shadow:0 0 .6rem color-mix(in srgb,var(--match) 58%,transparent)}
+#game .rosterHead{min-width:0}
+#rosterPage,#scoutFoes,.traitOpen,#synHint,.readTraits,.starterTags{
+ border:1px solid #79716a90;border-radius:.3rem;background:#202634;color:#ffe3a7;font-weight:650;
+ cursor:pointer;white-space:nowrap;align-items:center;justify-content:center;
+}
+#rosterPage,#scoutFoes,.traitOpen,#synHint{font-size:.83rem;padding:.34em .64em;flex-shrink:0}
+#scoutFoes{display:none;margin-left:-.36em;gap:.32em}
+#game.chapterFight:not(.inCombat) #scoutFoes{display:inline-flex}
+#scoutFoes svg{width:1.08em;height:1.08em}
+#rosterPage{color:#99f4e3;border-color:#468982}
+#synHint{font-size:.81rem;letter-spacing:0;padding:.25em .6em;display:inline-flex}
+#game .ready,#game #ready{min-width:0}
+#game #tags{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:.29rem .36rem;width:100%;align-self:stretch;min-height:0}
+#game .tag{display:flex;flex-direction:row;align-items:center;justify-content:center;min-height:0;height:100%;gap:.29rem;line-height:1;box-shadow:none}
+#game .tagIcon{width:1.67rem;height:1.67rem;border-radius:24%;flex:none;color:var(--ink);background:#191f2d;border-color:#464d62;opacity:.76}
+#game .tagIcon svg{width:73%;height:73%}
+#game .tagLabel{position:relative;display:flex;flex-flow:row nowrap;align-items:baseline;gap:.18em;padding-bottom:.58em;min-width:0;color:#b3bbcf;font-size:.79rem;line-height:1.05}
+#game .tagLabel strong{font:700 1.06em/1 Arial,sans-serif;color:#f1f1ef;margin:0}
+#game .tag.on .tagLabel,#game .tag.on .tagLabel strong{color:var(--ink)}
+#game .tag.on .tagIcon,.tag:hover .tagIcon{background:color-mix(in srgb,var(--ink) 18%,#151725);color:var(--ink);opacity:1;border:1px solid var(--ink);box-shadow:0 0 9px color-mix(in srgb,var(--ink) 16%,transparent)}
+#game .tag.complete{background:linear-gradient(100deg,#45311e87,#061423);border-radius:.32rem;box-shadow:inset 0 0 0 1px #ffc452bb}
+#game .tag.complete .tagIcon{color:#1d1620;background:var(--ink);box-shadow:0 0 .6rem color-mix(in srgb,var(--ink) 44%,transparent)}
+.traitPips{display:flex;gap:2px;align-items:center;justify-content:stretch}
+.traitPips i{height:max(3px,.24rem);border-radius:1px;background:#475168;flex:1}
+.traitPips i.lit{background:var(--ink);box-shadow:0 0 .26rem color-mix(in srgb,var(--ink) 32%,transparent)}
+.tagLabel .traitPips{position:absolute;bottom:0;left:0;right:0}
+#popover{width:min(24rem,94%);border-color:var(--ink);line-height:1.5}
+#popover strong,#popover .tipPeople b.active,#popover .tipStep.active b{color:var(--ink)}
+.tipPeople{font-size:.93em;margin-bottom:.42em;color:#95a3b6}
+.tipStep{display:flex;align-items:baseline;gap:.6em;color:#b7c4d5;padding:.16em 0}
+.tipStep b{width:1.45em;text-align:center;background:#101525;border:1px solid #485167;border-radius:.22em;flex:none;line-height:1.35}
+.tipStep.active{color:#fff9e4}
+#dialog .traitOpen{font-size:1em;color:#93f1e2;border-color:#477d7c;margin:0 .34em;line-height:1.16;vertical-align:middle}
+#dialog .pieceCopy .traitNames{font-size:.87rem;display:flex}
+#dialog .pieceCopy .traitName{font-size:inherit;color:var(--ink)}
+#dialog .rewardTags .traitNames{font-size:1em}
+#dialog .traitName i{font-family:Arial,sans-serif}
+#dialog .pieceCopy .traitName,.rewardTags .traitName{display:inline;margin:0}
+.readTraits,.starterTags{font-size:.92em;line-height:1.15;padding:.1em .36em}
+.readTraits:hover,.starterTags:hover,.traitOpen:hover,#synHint:hover,#rosterPage:hover,#scoutFoes:hover{border-color:#f7d896;background:#313047}
+.starterTags{margin-left:.5em}
+#dialog[data-page=setup] .leaderPane .setupOptions{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}
+#dialog .leaderPane .pickLabel{min-height:1.52em;font-size:.87em}
+#dialog .leaderPane .pickLabel small{display:none}
+#dialog .leaderPane .pickMark{height:1.22em;width:1.22em;right:.16em;top:.19em}
+#dialog .leaderPane .loadout{line-height:1.37}
+#dialog .leaderPane .starterTags{font-size:.78em}
+#dialog .codexList{grid-template-columns:repeat(5,minmax(0,1fr));gap:.45rem}
+#dialog .bookHero{position:relative;display:flex;flex-flow:column;padding:0 0 .27rem;background:#0e1525;color:#f2e8d8;gap:.18rem}
+#dialog .bookHero:hover{border-color:var(--gold)}
+#dialog .bookHero b{margin:.13rem 0;font-size:.82rem}
+#dialog .bookHero .traitNames{font-size:.74rem}
+#dialog .bookHero canvas{height:3.77rem}
+/* A single reference view for recruitment and deployment. */
+#dialog[data-page=traits]{width:min(57rem,95%)}
+.traitGrid{display:grid;grid-template-columns:13.5rem minmax(0,1fr);gap:1.34rem;text-align:left;align-items:stretch}
+.traitTabs{display:grid;grid-template-rows:repeat(8,minmax(0,1fr));gap:.34rem}
+.traitTab{display:flex;gap:.68em;align-items:center;justify-content:flex-start;min-height:2.44em;background:#111827;border:1px solid #39425b;border-radius:.29em;padding:.36em .9em;color:#d3d8e6;font-size:1rem}
+.traitTab[aria-pressed=true],.traitTab:hover{border-color:var(--ink);color:var(--ink);background:linear-gradient(100deg,color-mix(in srgb,var(--ink) 18%,#0a1021),#141b2b)}
+.traitTab svg,.traitHead svg{flex-shrink:0;width:1.38em;height:1.38em;color:var(--ink)}
+.traitTab>span{display:flex;align-items:center;justify-content:space-between;flex:1;gap:.4em}
+.traitTab b{color:var(--ink);min-width:1ch}
+.traitTab .traitPips{width:3.5em}
+.traitHead,.traitStep{display:flex;align-items:center;gap:.67em}
+.traitHead{color:var(--ink);font-weight:700;font-size:1.29rem;background:linear-gradient(105deg,color-mix(in srgb,var(--ink) 13%,transparent),#171d3300);padding:.68rem .92rem;border-left:3px solid var(--ink)}
+.traitHead span{font:700 .88em Arial;color:white}
+.traitHead em{margin-left:auto;font-size:.72em;font-style:normal}
+.traitSteps{margin:.35em 0 .82em}
+.traitStep{padding:.49em .36em;color:#bbc2d3;border-bottom:1px solid #3a4054;font-size:.98rem;line-height:1.42;word-break:keep-all}
+.traitStep b{white-space:nowrap;padding:.13em .52em;color:#bfc8da;border-radius:3px;background:#0c1221;font-size:.88em}
+.traitStep.reached{color:#f1ecdc}
+.traitStep.reached b{background:var(--ink);color:#131c26}
+.traitStep svg{margin-left:auto;color:var(--ink);flex:none;width:1.2em;height:1.2em}
+.traitStep:last-child{color:#ffdb94}
+.traitPeople{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.41em}
+.traitPerson{display:flex;flex-direction:column;background:#131a2a;color:#cdcfdb;overflow:hidden;border:1px solid #46516b;border-radius:.36em;font-size:.9rem;padding:0 0 .43em;gap:.23em}
+.traitPerson b{margin-top:.21em}
+.traitPerson small{font-size:.93em;color:#b1bacc}
+.traitPerson canvas{width:100%;height:4.52rem}
+.traitPerson.active{border-color:#70dbc7;background:#132c34;color:white}
+.traitPerson.active small{color:#77efdb}
+.traitPerson.missing canvas{filter:grayscale(.7) brightness(.72)}
+.traitPerson:hover,.traitPerson[aria-pressed=true]{border-color:#ffdc94;box-shadow:inset 0 0 0 1px #ffdc94}
+.unitFacts{margin-top:.72rem;gap:.46em;display:flex;align-items:center;flex-wrap:wrap;color:#c8d3de;min-height:4rem;font-size:.93rem;line-height:1.45;word-break:keep-all}
+.unitFacts b{color:#fff1c9}
+.unitFacts>span:last-child{width:100%}
+.enemyRow{display:flex;align-items:center;border:1px solid #4e5364;background:#0e1423;gap:.97em;text-align:left;font-size:.97rem;line-height:1.47;padding:.7em 1em .7em .5em;color:#c2cadb;border-radius:.33em;word-break:keep-all}
+.enemyRow canvas{width:6rem;flex-shrink:0;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--ink) 21%,transparent),transparent 75%)}
+.enemyRow b{color:var(--ink);font-size:1.12em}
+.enemyRow strong{color:#ffdf9f;display:block;margin-top:.16em}
+.hireGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.replaceCard{min-width:0;display:flex;background:#151b29;border:1px solid #48546b;border-radius:.32rem;justify-content:flex-start;text-align:left;gap:.53em;padding:.37em .56em;color:#edf0f3;font-size:.96rem}
+.replaceCard:hover{border-color:#ffbb64;background:#312229}
+.replaceCard canvas{width:3.4rem;height:3.75rem;flex:none}
+.replaceCard small{color:#c7cddd}
+.replaceCard .traitNames{display:flex;justify-content:flex-start;margin-top:.34em;font-size:.88em}
+
+#game #tags{flex:1}
+#game .tag{padding:.13em .2em}
+#game .tagLabel strong{margin-left:.1em}
+#game .tagLabel .traitPips{gap:.15rem}
+#game .tagLabel .traitPips i{height:max(2px,.19rem)}
+#game .hero .traitNames{letter-spacing:-.055em}
+#game .hero>.traitNames>.traitName:not(:first-child)::before{margin-right:.14em}
+#game .hero>.traitNames{gap:.14em}
+#dialog .rewardSkill{white-space:normal;word-break:keep-all}
+#dialog .rewardSkill small{white-space:nowrap}
+#dialog .rewardSkill svg{flex:none}
+#dialog .pieceCopy .traitNames,#dialog .rewardTags .traitNames{flex-wrap:wrap;column-gap:.1em}
+#dialog .pieceCopy .traitName+.traitName:before,#dialog .rewardTags .traitName+.traitName:before{margin-right:.09em}
+#dialog .traitOpen{padding:.34em .59em}
+#game .traitName{letter-spacing:-.04em}
+#dialog .traitPerson small{display:block}
+@media(max-width:1050px){
+ #game .tagLabel{font-size:max(9px,.86rem)}
+ #game .tagIcon{width:1.47rem;height:1.47rem}
+ #scoutFoes,#rosterPage,#synHint{font-size:max(9px,.88rem)}
+ #game .hero>.traitNames{font-size:clamp(8.1px,1.1vw,12px)}
+ #game .tagLabel strong{margin-left:0}
+ .traitStep{font-size:max(10px,1rem)}
+ .traitTab,.traitPerson{font-size:max(10px,1rem)}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #game .synTitle{height:auto}
+ #game .tagIcon{width:min(1.77rem,2.3vw);height:min(1.77rem,2.3vw)}
+ #game .tagLabel{font-size:clamp(7.8px,1.14vw,10px);letter-spacing:-.08em}
+ #game .tag{gap:.24rem}
+ #game .tagLabel .traitPips{gap:1px}
+ #game #tags{gap:.14rem .19rem}
+ #game .tagLabel strong{font-size:1em}
+ #dialog[data-page=traits]{width:min(96%,760px);padding:.8rem 1.65rem 1rem}
+ #dialog[data-page=traits] .panelTitle{display:flex;flex-direction:row-reverse;align-items:center;justify-content:center;gap:1.4rem}
+ #dialog[data-page=traits] .panelTitle h2{font-size:1.44rem}
+ .traitGrid{grid-template-columns:14rem 1fr;gap:1.05rem}
+ .traitStep{padding:.19rem .35rem;gap:.55rem;line-height:1.29}
+ .traitSteps{margin:.22rem 0 .55rem}
+ .traitHead{padding:.42em .8em}
+ .traitTab{padding:.1rem .45rem;gap:.46rem;min-height:1.7rem}
+ .traitTab .traitPips{width:2.6em}
+ .traitPerson{gap:.1em;padding:0 0 .23em}
+ .traitPerson canvas{height:4.1rem}
+ .unitFacts{font-size:max(9px,.98rem);min-height:2.5rem;line-height:1.18;margin-top:.46rem}
+ .enemyRow{font-size:max(9px,1.04rem);padding:.32em .76em}
+ .enemyRow canvas{width:4.3rem}
+ #dialog .rewardSkill,#dialog .rewardSkill small{gap:.13em;font-size:max(8.6px,1.03rem);letter-spacing:-.05em}
+ #dialog .rewardSkill small{padding-left:.24em;margin:0}
+ #dialog .rewardSkill svg{display:none}
+ #dialog .rewardTags{font-size:max(8.8px,1.04rem)}
+ #dialog .pieceCopy .traitNames{font-size:max(8px,.95rem)}
+ #dialog .leaderPane .pickLabel{font-size:max(8px,.86em)}
+}
+@media(max-width:720px) and (orientation:landscape){
+ #game .tagIcon{width:10px;height:10px}
+ #game .tagIcon svg{width:9px;height:9px}
+ #game .tagLabel{font-size:8px}
+ #game .hero>.traitNames{font-size:8px;line-height:1.12;gap:0;letter-spacing:-.09em;padding:1px 0}
+ #game .hero>.traitNames .traitName{letter-spacing:-.095em}
+ #game .hero>.traitNames>.traitName:not(:first-child)::before{content:"";margin-right:1px}
+ #game .hero>.traitNames:has(.traitName:nth-child(3)){font-size:7.65px}
+ #game #cards .hero .rankHint{font-size:7.8px;top:1px;left:2px}
+ .traitTab .traitPips{display:none}
+ #game .phase #scoutFoes svg{display:none}
+ #game .phase #scoutFoes{padding:.25em .4em;font-size:8.4px}
+ #game #rosterPage{font-size:8px;padding:.2em .4em}
+ #dialog .rewardSkill{flex-wrap:wrap;row-gap:.03em}
+ #dialog .rewardSkill small{border:0;width:100%}
+ #dialog .rewardInfo{gap:.17rem}
+ #dialog .rewardTags .traitNames{font-size:8.1px}
+ #dialog .rewardName{font-size:11px}
+}
+@media(max-width:780px) and (orientation:portrait){
+ #game .hero>.traitNames{font-size:clamp(9px,2.61vw,13px);line-height:1.18}
+ #game .tagLabel{font-size:clamp(10.6px,2.94vw,14px);gap:.35em;letter-spacing:-.05em}
+ #game .tagIcon{height:clamp(17px,5.6vw,27px);width:clamp(17px,5.6vw,27px)}
+ #game .tag{gap:.42em;background:#131d30;border-radius:.35em}
+ #game #tags{gap:4px}
+ #game .tagLabel strong{font-size:1.06em}
+ #game #synHint,#game #rosterPage,#game #scoutFoes{font-size:clamp(10.1px,2.93vw,13px);padding:.3em .6em}
+ #game #ready{gap:.6rem}
+ #game #ready .synTitle{height:auto;min-height:22px}
+ #game #rosterPage{min-height:26px}
+ #dialog[data-page=traits]{padding:17px 12px;width:96%}
+ .traitGrid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .traitTabs{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,1fr);gap:5px}
+ .traitTab{font-size:clamp(10px,2.96vw,14px);justify-content:center;gap:.32em;padding:.65em .2em;min-height:34px}
+ .traitTab>span{flex:none}
+ .traitTab .traitPips{display:none}
+ .traitTab svg{width:1.18em;height:1.18em}
+ .traitHead{font-size:15px;padding:7px 10px}
+ .traitStep{font-size:12px;line-height:1.48;gap:7px;padding:7px 1px}
+ .traitSteps{margin:3px 0 10px}
+ .traitPerson{font-size:11px}
+ .traitPerson canvas{height:clamp(42px,13vw,72px)}
+ .unitFacts{font-size:12px;margin:9px 0 0;min-height:36px}
+ #dialog[data-page=traits] .actions button{height:40px;font-size:13px}
+ .enemyRow{font-size:12px;padding:.62em;gap:.62em}
+ .enemyRow canvas{width:20%}
+ #dialog .codexList{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ #dialog .bookHero b{font-size:10.8px}
+ #dialog .bookHero .traitNames{font-size:9px;gap:0}
+ #dialog .bookHero canvas{height:56px}
+ #dialog .leaderPane .starterTags{font-size:10.5px}
+ .hireGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .replaceCard{font-size:11.5px;flex-flow:column;gap:.17em;padding:.25em}
+ .replaceCard canvas{width:100%;height:42px}
+ .replaceCard .traitNames{justify-content:center;margin:0}
+ #dialog .pieceCopy .traitNames{font-size:9.8px}
+ #dialog .rewardTags .traitNames{font-size:clamp(8.5px,2.36vw,11px);gap:.06em}
+ #dialog .rewardSkill small{padding:0}
+ #dialog .rewardSkill svg{display:none}
+ #dialog .rewardSkill{font-size:max(9px,2.68vw)}
+ #dialog[data-page=reward] .kicker{gap:.28em;font-size:10px}
+ #dialog[data-page=reward] .kicker button{padding-left:.5em;padding-right:.5em}
+}
+@media(max-width:366px) and (orientation:portrait){
+ #game .hero>.traitNames{font-size:8.7px}
+ #game .tag{gap:2px}
+ #game .tagIcon{width:15px;height:15px}
+ #game #tags{gap:2px}
+ #game #ready{gap:3px}
+ #game .tagLabel{font-size:10px}
+ #game #rosterPage{font-size:9.2px;padding:2px 4px}
+ #dialog[data-page=traits] .panelTitle h2{margin:3px auto 8px}
+ #dialog .traitPerson{font-size:10px}
+ #dialog .traitStep{font-size:11px;padding:.42em 0}
+ #dialog .traitNames{gap:.11em}
+ #dialog .traitTab{gap:2px}
+ #dialog .traitTab svg{width:1em}
+ #dialog .rewardSkill{font-size:9px;width:100%}
+ #dialog .pieceCopy .traitNames{font-size:8.8px;gap:0}
+}
+/* Hero grades and equipped emblems */
+.heroGrade{color:var(--grade);white-space:nowrap;font-size:.82em;font-weight:700;line-height:1.18}
+:is(.bookHero,.setupPicture,.traitPerson){position:relative}
+:is(.bookHero,.setupPicture,.traitPerson,.travelHero)>.heroGrade{
+ position:absolute;top:4px;left:4px;padding:.18em .36em;z-index:2;pointer-events:none;
+ border-radius:3px;color:var(--grade);font-size:clamp(9px,.79rem,15px);letter-spacing:-.03em;background:#08101fe8;
+ border:1px solid color-mix(in srgb,var(--grade) 54%,transparent)
+}
+#game #cards .hero:not(.live) .gems{display:flex;left:.6rem;top:2.05rem;bottom:auto;gap:.22rem;pointer-events:none}
+#game #cards .gems i{height:.45rem;width:.45rem;border:0}
+#game .hero .traitNames{overflow:hidden}
+#game .traitNames .traitName>svg{display:none}
+#game .traitName>span{font:inherit;color:inherit;letter-spacing:inherit;display:inline;margin:0}
+#game .traitName.added{border-bottom:1px dashed var(--ink)}
+#dialog .traitNames{max-width:100%;flex-wrap:wrap;row-gap:.14em;white-space:normal}
+#dialog .traitInfo{min-width:0}
+#dialog .traitPerson{min-width:0}
+#dialog .traitPerson canvas{object-fit:contain}
+#dialog .traitPerson .heroGrade{top:2px;left:2px;font-size:max(8px,.7rem);padding:.08em .24em}
+#dialog .traitWearers{display:flex;align-items:center;justify-content:center;gap:.36rem;margin-top:.55rem;color:var(--ink);font-size:max(11px,.85rem)}
+#dialog .traitWearers .wearer{color:var(--ink);border:1px solid var(--ink);background:#101727;border-radius:4px;padding:.34em .65em}
+#dialog .unitFacts .heroGrade,#dialog .memberName .heroGrade{color:var(--grade);font-size:.92em}
+.rateButton,.traitOpen{white-space:nowrap;flex-shrink:0}
+#dialog .rateTable .currentRate{background:#233d49;color:#9cfce1}
+#dialog .rateTable .currentRate th{color:#a1f5e4}
+.traitPips i:nth-child(3),.traitPips i:nth-child(6){margin-left:1px}
+#game .hero>.traitNames.many .traitName>svg{display:block;width:1.08em;height:1.08em}
+#game .hero>.traitNames.many .traitName>span,#game .hero>.traitNames.many .traitName:before{display:none}
+#game .hero>.traitNames.many{gap:.26em;padding:.23em 0}
+#dialog .rewardTags .traitNames{line-height:1.2}
+#dialog .bookHero .traitNames{line-height:1.18}
+#dialog .sealGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.85rem}
+#dialog[data-page=emblems]{width:min(57rem,95%)}
+.sealOption{display:block;padding:0;overflow:hidden;border-radius:.5rem;border:1px solid #515f74;background:#111829;transition:border-color .15s}
+.sealOption>span{display:flex;width:100%;height:100%;flex-direction:column;align-items:stretch;text-align:left;padding:1.08rem;gap:.56rem;
+ background:linear-gradient(135deg,color-mix(in srgb,var(--ink) 13%,#131c2d),#0e1424);box-shadow:inset 0 3px var(--ink)}
+.sealOption:hover,.sealOption:focus-visible{border-color:#ffdc95;filter:brightness(1.17)}
+.sealName{display:flex;align-items:center;gap:.48em;color:var(--ink);font-size:1.16em;font-weight:700}
+.sealName svg{width:1.48em;height:1.48em;flex:none}
+.sealCount{display:flex;align-items:center;justify-content:space-between;gap:.4em;font-size:.9em}
+.sealCount .traitPips{flex:1}
+.sealNext{font-size:.84em;color:#bdcede}
+.sealOption small{color:var(--ink);font-size:.87em;padding-top:.55em;border-top:1px solid #ffffff26}
+.rewardCard.emblemCard{--rim:#83edda}
+.emblemCard .rewardScene{display:grid;place-items:center;container-type:size;background:radial-gradient(ellipse at center,#265560,#192537 55%,#0b1223)}
+.emblemCard .rewardGrade{z-index:1}
+.sealRing{display:grid;place-items:center;position:relative;width:61cqmin;aspect-ratio:1;top:5cqmin;
+ border:1px solid #74e9d8;border-radius:100%;box-shadow:inset 0 0 2.25rem #5df2c459,0 0 1rem #5df2c42b;
+ background:radial-gradient(circle,#347974,#183641 52%,#a4ffdf 53%,#0a1821 55%)}
+.sealRing>svg{width:54%;height:54%;color:#ffe0a3;filter:drop-shadow(0 .2rem .05rem #141725)}
+.sealRing i{position:absolute;display:grid;place-items:center;width:24%;aspect-ratio:1;background:#0d1729;border-radius:100%;border:1px solid var(--glyph);transform:rotate(var(--turn)) translateY(-209%)}
+.sealRing i svg{width:69%;height:69%;color:var(--glyph);transform:rotate(calc(-1 * var(--turn)))}
+.emblemCard .rewardPick{color:#abffee}
+#cards .hero,.travelCards .hero{container-type:inline-size;container-name:hero-card}
+@container hero-card (max-width:126px){
+ #game .hero>.traitNames:has(.traitName:nth-child(4)) .traitName>span,#game .hero>.traitNames:has(.traitName:nth-child(4)) .traitName:before{display:none}
+ #game .hero>.traitNames:has(.traitName:nth-child(4)) .traitName>svg{display:block;width:1.12em;height:1.12em}
+ #game .hero>.traitNames:has(.traitName:nth-child(4)){gap:.28em;padding:.16em 0}
+}
+@media (max-width:700px) and (orientation:landscape){
+ #game #cards .hero:not(.live) .gems{display:none}
+ #dialog .sealGrid{gap:.48rem}
+ .sealOption>span{gap:.28rem;padding:.73rem}
+ .sealOption{font-size:max(9px,1.05rem)}
+ #dialog .traitPerson .heroGrade{font-size:7px}
+}
+@media (max-width:700px) and (orientation:portrait){
+ #dialog .sealGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .sealOption>span{padding:10px;gap:5px}
+ .sealOption{font-size:clamp(11px,3.2vw,16px)}
+ #dialog .pieceCopy .traitNames:has(.traitName:nth-child(4)){display:grid;grid-template-columns:repeat(2,auto);justify-content:center;gap:.14em .46em}
+ #dialog .pieceCopy .traitNames:has(.traitName:nth-child(4)) .traitName:before{display:none}
+ #dialog[data-page=shop] .actions{box-shadow:0 1.2rem 0 #101727,0 -.18rem .4rem #101727cc}
+ #dialog .traitPeople{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ #dialog .traitPerson canvas{height:clamp(36px,11.5vw,56px)}
+ #dialog .traitPerson b{margin-top:.1em}
+ #dialog .traitHead{font-size:clamp(10px,3.25vw,14px);gap:.42em}
+ #dialog .traitHead em{font-size:.84em}
+ #dialog .bookHero .traitNames{font-size:9px;white-space:normal}
+ #dialog .setupPicture>.heroGrade,#dialog .traitPerson>.heroGrade,#dialog .bookHero>.heroGrade{font-size:8px;top:2px;left:2px}
+}
